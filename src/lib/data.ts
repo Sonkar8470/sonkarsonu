@@ -82,13 +82,22 @@ export const experiences = [
   },
 ];
 
-export const projects = [
+export type ProjectCategory = "frontend" | "backend" | "mini";
+
+export const projects: {
+  title: string;
+  url: string;
+  stack: string[];
+  description: string;
+  category: ProjectCategory;
+}[] = [
   {
     title: "HRMS Platform",
     url: "https://hrms-portal.trishvifintech.com",
     stack: ["NestJS", "Neo4j", "ReactJS", "TypeScript", "MinIO"],
     description:
       "Full employee lifecycle management — onboarding, attendance, payroll, leave approvals, and document management with RBAC and policy-driven workflows.",
+    category: "backend",
   },
   {
     title: "CCS Member Hub",
@@ -96,6 +105,7 @@ export const projects = [
     stack: ["ReactJS", "TypeScript", "NestJS", "REST APIs"],
     description:
       "Role-based fintech app for agent collections and customer self-service, featuring real-time dashboards, transaction systems, and account sync.",
+    category: "frontend",
   },
   {
     title: "TRMS CCS Admin",
@@ -103,6 +113,47 @@ export const projects = [
     stack: ["ReactJS", "TypeScript", "NestJS", "KYC APIs"],
     description:
       "Multi-step admin onboarding with KYC verification (PAN, GST, Aadhaar), draft recovery, and token-based access for external users.",
+    category: "frontend",
+  },
+  {
+    title: "Portfolio Website",
+    url: "https://github.com/Sonkar8470",
+    stack: ["ReactJS", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    description:
+      "Premium dark-themed personal portfolio with glassmorphism, fluid cursor effects, scroll-triggered animations, and interactive 3D backgrounds.",
+    category: "frontend",
+  },
+  {
+    title: "REST API Boilerplate",
+    url: "https://github.com/Sonkar8470",
+    stack: ["NestJS", "PostgreSQL", "JWT", "TypeScript"],
+    description:
+      "Production-ready Node.js API starter with RBAC, JWT authentication, request validation, modular architecture, and Swagger documentation.",
+    category: "backend",
+  },
+  {
+    title: "Weather Dashboard",
+    url: "https://github.com/Sonkar8470",
+    stack: ["JavaScript", "HTML5", "CSS3", "OpenWeather API"],
+    description:
+      "Lightweight weather app with city search, current conditions, and 5-day forecast powered by the OpenWeather API.",
+    category: "mini",
+  },
+  {
+    title: "Task Tracker",
+    url: "https://github.com/Sonkar8470",
+    stack: ["ReactJS", "TypeScript", "LocalStorage"],
+    description:
+      "Minimal kanban-style to-do tracker with drag-and-drop, filters, and persistent local storage — built to practice React state patterns.",
+    category: "mini",
+  },
+  {
+    title: "URL Shortener",
+    url: "https://github.com/Sonkar8470",
+    stack: ["Node.js", "Express", "MongoDB"],
+    description:
+      "Compact URL shortener service with custom aliases, click analytics, and base62 hash generation — a focused backend mini project.",
+    category: "mini",
   },
 ];
 
