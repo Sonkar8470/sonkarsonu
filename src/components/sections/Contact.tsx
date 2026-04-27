@@ -73,9 +73,9 @@ export const Contact = () => {
               <div className="w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center shadow-glow shrink-0">
                 <Phone className="w-5 h-5 text-primary-foreground" />
               </div>
-              <div>
+              <div className="min-w-0 flex-1">
                 <p className="text-xs text-muted-foreground">Phone</p>
-                <p className="text-sm font-medium">{personalInfo.phone}</p>
+                <p className="text-sm font-medium truncate">{personalInfo.phone}</p>
               </div>
             </a>
 
@@ -88,9 +88,9 @@ export const Contact = () => {
               <div className="w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center shadow-glow shrink-0">
                 <Linkedin className="w-5 h-5 text-primary-foreground" />
               </div>
-              <div>
+              <div className="min-w-0 flex-1">
                 <p className="text-xs text-muted-foreground">LinkedIn</p>
-                <p className="text-sm font-medium">linkedin.com/in/sonkarsonu</p>
+                <p className="text-sm font-medium truncate">linkedin.com/in/sonkarsonu</p>
               </div>
             </a>
 
@@ -103,9 +103,9 @@ export const Contact = () => {
               <div className="w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center shadow-glow shrink-0">
                 <Github className="w-5 h-5 text-primary-foreground" />
               </div>
-              <div>
+              <div className="min-w-0 flex-1">
                 <p className="text-xs text-muted-foreground">GitHub</p>
-                <p className="text-sm font-medium">github.com/Sonkar8470</p>
+                <p className="text-sm font-medium truncate">github.com/Sonkar8470</p>
               </div>
             </a>
           </motion.div>
