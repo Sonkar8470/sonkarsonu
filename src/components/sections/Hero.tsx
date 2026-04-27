@@ -4,6 +4,7 @@ import { ArrowRight, Github, Linkedin, Mail, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { personalInfo } from "@/lib/data";
 import FloatingLines from "@/components/ui/FloatingLines";
+import ShinyText from "@/components/ui/ShinyText";
 
 export const Hero = () => {
   return (
@@ -60,9 +61,16 @@ export const Hero = () => {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-6 [text-shadow:0_2px_30px_hsl(var(--background)/0.9)]"
           >
-            <span className="bg-gradient-to-r from-white via-white to-white/90 bg-clip-text text-transparent">
-              {personalInfo.name}
-            </span>
+            <ShinyText
+              text={personalInfo.name}
+              speed={3}
+              delay={0.6}
+              color="#e5e5e5"
+              shineColor="#ffffff"
+              spread={120}
+              direction="left"
+              pauseOnHover
+            />
           </motion.h1>
 
           <motion.div
