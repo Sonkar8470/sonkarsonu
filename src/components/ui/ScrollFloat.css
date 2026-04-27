@@ -1,5 +1,9 @@
 .scroll-float {
-  overflow: hidden;
+  overflow: visible;
+  margin: 0;
+  /* Reserve vertical space so the initial scaleY(2.3) + yPercent(120) start
+     state doesn't push surrounding content while characters animate in. */
+  line-height: 1.2;
 }
 
 .scroll-float-text {
@@ -9,4 +13,14 @@
 
 .scroll-float .char {
   display: inline-block;
+  /* Each char animates from yPercent:120 / scaleY:2.3. Clipping per-char
+     keeps the heading's bounding box equal to its final rendered size. */
+  will-change: transform, opacity;
+}
+
+/* Wrap each character in its own clipping context via the parent text span
+   so transformed glyphs don't expand the heading box. */
+.scroll-float-text {
+  overflow: hidden;
+  padding-bottom: 0.15em;
 }
