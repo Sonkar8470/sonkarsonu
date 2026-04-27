@@ -4,6 +4,7 @@ import { Menu, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { navLinks } from "@/lib/data";
+import GooeyNav from "@/components/ui/GooeyNav";
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -34,19 +35,12 @@ export const Navbar = () => {
           <span className="font-semibold text-foreground hidden sm:inline">Sonu Sonkar</span>
         </a>
 
-        <ul className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors relative group"
-              >
-                {link.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-px bg-gradient-primary transition-all group-hover:w-full" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="hidden lg:flex items-center">
+          <GooeyNav
+            items={navLinks.map((l) => ({ label: l.label, href: l.href }))}
+            initialActiveIndex={0}
+          />
+        </div>
 
         <div className="flex items-center gap-3">
           <Button variant="hero" size="sm" className="hidden sm:inline-flex" asChild>
