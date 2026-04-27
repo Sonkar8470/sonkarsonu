@@ -14,7 +14,7 @@ export const Hero = () => {
       <div className="absolute top-1/4 -left-20 w-96 h-96 bg-primary/30 rounded-full blur-[120px] animate-float" />
       <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-secondary/30 rounded-full blur-[120px] animate-float" style={{ animationDelay: "2s" }} />
 
-      <div className="absolute inset-0 pointer-events-auto opacity-70">
+      <div className="absolute inset-0 pointer-events-auto opacity-40">
         <FloatingLines
           enabledWaves={["top", "middle", "bottom"]}
           lineCount={[10, 15, 20]}
@@ -24,9 +24,13 @@ export const Hero = () => {
           bendStrength={-0.5}
           interactive
           parallax
-          mixBlendMode="screen"
+          mixBlendMode="normal"
         />
       </div>
+
+      {/* Dark scrim to keep hero text readable over the animated background */}
+      <div className="absolute inset-0 bg-background/40 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-transparent to-background pointer-events-none" />
 
       <div className="container relative z-10 px-6 md:px-12 max-w-5xl">
         <motion.div
@@ -58,9 +62,9 @@ export const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-6"
+            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-6 [text-shadow:0_2px_30px_hsl(var(--background)/0.9)]"
           >
-            <span className="text-gradient bg-[length:200%_auto] animate-gradient-shift">
+            <span className="text-gradient bg-[length:200%_auto] animate-gradient-shift drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
               {personalInfo.name}
             </span>
           </motion.h1>
@@ -69,14 +73,14 @@ export const Hero = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className="text-xl md:text-2xl lg:text-3xl text-foreground/90 font-semibold h-10 mb-6"
+            className="text-xl md:text-2xl lg:text-3xl text-foreground font-semibold h-10 mb-6 [text-shadow:0_2px_20px_hsl(var(--background)/0.9)]"
           >
             <TypeAnimation
               sequence={personalInfo.roles}
               wrapper="span"
               speed={50}
               repeat={Infinity}
-              className="bg-gradient-to-r from-primary-glow to-secondary bg-clip-text text-transparent"
+              className="text-foreground"
             />
           </motion.div>
 
@@ -84,7 +88,7 @@ export const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
-            className="text-muted-foreground text-base md:text-lg max-w-2xl mb-10"
+            className="text-foreground/80 text-base md:text-lg max-w-2xl mb-10 [text-shadow:0_1px_10px_hsl(var(--background)/0.9)]"
           >
             {personalInfo.tagline}
           </motion.p>
