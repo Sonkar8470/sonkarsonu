@@ -7,10 +7,12 @@ import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
 import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
+import SplashCursor from "@/components/ui/SplashCursor";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <SplashCursor />
       <Navbar />
       <main>
         <Hero />
