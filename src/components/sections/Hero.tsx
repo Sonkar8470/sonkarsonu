@@ -58,9 +58,9 @@ export const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-6"
+            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-6 [text-shadow:0_2px_30px_hsl(var(--background)/0.9)]"
           >
-            <span className="text-gradient bg-[length:200%_auto] animate-gradient-shift">
+            <span className="bg-gradient-to-r from-white via-white to-white/90 bg-clip-text text-transparent">
               {personalInfo.name}
             </span>
           </motion.h1>
@@ -69,14 +69,14 @@ export const Hero = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className="text-xl md:text-2xl lg:text-3xl text-foreground/90 font-semibold h-10 mb-6"
+            className="text-xl md:text-2xl lg:text-3xl font-semibold h-10 mb-6 [text-shadow:0_2px_20px_hsl(var(--background)/0.85)]"
           >
             <TypeAnimation
               sequence={personalInfo.roles}
               wrapper="span"
               speed={50}
               repeat={Infinity}
-              className="bg-gradient-to-r from-primary-glow to-secondary bg-clip-text text-transparent"
+              className="text-white/95"
             />
           </motion.div>
 
@@ -84,7 +84,7 @@ export const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
-            className="text-muted-foreground text-base md:text-lg max-w-2xl mb-10"
+            className="text-white/70 text-base md:text-lg max-w-2xl mb-10 [text-shadow:0_1px_12px_hsl(var(--background)/0.8)]"
           >
             {personalInfo.tagline}
           </motion.p>
