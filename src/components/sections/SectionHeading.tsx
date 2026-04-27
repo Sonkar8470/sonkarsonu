@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import ScrollFloat from "@/components/ui/ScrollFloat";
 
 interface Props {
   eyebrow: string;
@@ -18,15 +19,17 @@ export const SectionHeading = ({ eyebrow, title, description }: Props) => (
       <span className="w-8 h-px bg-gradient-to-r from-primary to-transparent" />
       {eyebrow}
     </p>
-    <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
-      {title.split(" ").map((word, i, arr) =>
-        i === arr.length - 1 ? (
-          <span key={i} className="text-gradient">{word}</span>
-        ) : (
-          <span key={i}>{word} </span>
-        )
-      )}
-    </h2>
+    <ScrollFloat
+      containerClassName="mb-4"
+      textClassName="text-4xl md:text-5xl font-bold tracking-tight text-gradient"
+      animationDuration={1}
+      ease="back.inOut(2)"
+      scrollStart="center bottom+=50%"
+      scrollEnd="bottom bottom-=40%"
+      stagger={0.03}
+    >
+      {title}
+    </ScrollFloat>
     {description && <p className="text-muted-foreground text-lg">{description}</p>}
   </motion.div>
 );
