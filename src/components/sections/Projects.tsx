@@ -53,7 +53,7 @@ export const Projects = () => {
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -16 }}
-                    transition={{ duration: 0.35 }}
+                    transition={{ duration: 0.25 }}
                     className="grid md:grid-cols-2 gap-6 lg:gap-8"
                   >
                     {filtered.length === 0 && (
@@ -69,7 +69,7 @@ export const Projects = () => {
                         rel="noopener noreferrer"
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: i * 0.08 }}
+                        transition={{ duration: 0.4, delay: i * 0.05 }}
                         whileHover={{ y: -6 }}
                         className="group relative glass-card p-7 md:p-8 overflow-hidden hover:border-primary/40 transition-all duration-500"
                       >

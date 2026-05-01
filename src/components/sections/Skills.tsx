@@ -26,7 +26,7 @@ export const Skills = () => (
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, delay: gi * 0.1 }}
+            transition={{ duration: 0.4, delay: gi * 0.05 }}
             className="glass-card p-6 md:p-8"
           >
             <h3 className="font-mono text-sm uppercase tracking-wider text-muted-foreground mb-4">
@@ -39,7 +39,7 @@ export const Skills = () => (
                   initial={{ opacity: 0, scale: 0.8 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.3, delay: i * 0.05 }}
+                  transition={{ duration: 0.2, delay: i * 0.03 }}
                   whileHover={{ y: -3, scale: 1.05 }}
                   className={`bg-gradient-to-br ${categoryColors[group.category]} backdrop-blur-sm border rounded-full px-4 py-2 text-sm font-medium cursor-default transition-shadow hover:shadow-glow`}
                 >

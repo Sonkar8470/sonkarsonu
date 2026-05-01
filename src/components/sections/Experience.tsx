@@ -23,7 +23,7 @@ export const Experience = () => (
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
+              transition={{ duration: 0.4, delay: i * 0.05 }}
               className="relative pl-14 md:pl-20"
             >
               {/* Dot */}

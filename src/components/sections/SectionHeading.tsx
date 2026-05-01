@@ -22,11 +22,11 @@ export const SectionHeading = ({ eyebrow, title, description }: Props) => (
     <ScrollFloat
       containerClassName="mb-4"
       textClassName="text-4xl md:text-5xl font-bold tracking-tight text-gradient"
-      animationDuration={1}
-      ease="back.inOut(2)"
-      scrollStart="center bottom+=50%"
-      scrollEnd="bottom bottom-=40%"
-      stagger={0.03}
+      animationDuration={0.6}
+      ease="back.out(1.5)"
+      scrollStart="center bottom+=40%"
+      scrollEnd="bottom bottom-=30%"
+      stagger={0.02}
     >
       {title}
     </ScrollFloat>

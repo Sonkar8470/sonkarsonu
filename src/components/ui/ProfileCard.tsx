@@ -4,11 +4,11 @@ import "./ProfileCard.css";
 const DEFAULT_INNER_GRADIENT = "linear-gradient(145deg,#60496e8c 0%,#71C4FF44 100%)";
 
 const ANIMATION_CONFIG = {
-  INITIAL_DURATION: 1200,
+  INITIAL_DURATION: 600,
   INITIAL_X_OFFSET: 70,
   INITIAL_Y_OFFSET: 60,
   DEVICE_BETA_OFFSET: 20,
-  ENTER_TRANSITION_MS: 180,
+  ENTER_TRANSITION_MS: 150,
 };
 
 const clamp = (v: number, min = 0, max = 100) => Math.min(Math.max(v, min), max);
@@ -81,8 +81,8 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
     let targetX = 0;
     let targetY = 0;
 
-    const DEFAULT_TAU = 0.14;
-    const INITIAL_TAU = 0.6;
+    const DEFAULT_TAU = 0.08;
+    const INITIAL_TAU = 0.3;
     let initialUntil = 0;
 
     const setVarsFromXY = (x: number, y: number) => {

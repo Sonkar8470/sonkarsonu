@@ -14,7 +14,7 @@ export const About = () => (
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.4 }}
           className="lg:col-span-3 space-y-5"
         >
           {aboutText.map((para, i) => (
@@ -51,7 +51,7 @@ export const About = () => (
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.4, delay: 0.2 }}
           className="lg:col-span-2 flex justify-center"
         >
           <ProfileCard
