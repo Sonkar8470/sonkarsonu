@@ -3,7 +3,6 @@ import { TypeAnimation } from "react-type-animation";
 import { ArrowRight, Github, Linkedin, Mail, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { personalInfo } from "@/lib/data";
-import FloatingLines from "@/components/ui/FloatingLines";
 import ShinyText from "@/components/ui/ShinyText";
 
 export const Hero = () => {
@@ -14,20 +13,6 @@ export const Hero = () => {
       <div className="absolute inset-0 bg-gradient-glow" />
       <div className="absolute top-1/4 -left-20 w-96 h-96 bg-primary/30 rounded-full blur-[120px] animate-float" />
       <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-secondary/30 rounded-full blur-[120px] animate-float" style={{ animationDelay: "2s" }} />
-
-      <div className="absolute inset-0 pointer-events-auto opacity-70">
-        <FloatingLines
-          enabledWaves={["top", "middle", "bottom"]}
-          lineCount={[10, 15, 20]}
-          lineDistance={[8, 6, 4]}
-          linesGradient={["#7c3aed", "#3b82f6", "#22d3ee"]}
-          bendRadius={5.0}
-          bendStrength={-0.5}
-          interactive
-          parallax
-          mixBlendMode="screen"
-        />
-      </div>
 
       <div className="container relative z-10 px-6 md:px-12 max-w-5xl">
         <motion.div

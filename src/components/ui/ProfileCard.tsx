@@ -38,6 +38,10 @@ export interface ProfileCardProps {
   onContactClick?: () => void;
 }
 
+interface DeviceMotionPermissionEvent extends EventTarget {
+  requestPermission?: () => Promise<"granted" | "denied">;
+}
+
 const ProfileCardComponent: React.FC<ProfileCardProps> = ({
   avatarUrl = "",
   iconUrl = "",
@@ -264,11 +268,11 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
 
     const handleClick = () => {
       if (!enableMobileTilt || location.protocol !== "https:") return;
-      const anyMotion: any = (window as any).DeviceMotionEvent;
-      if (anyMotion && typeof anyMotion.requestPermission === "function") {
-        anyMotion
+      const motionEvent = window.DeviceMotionEvent as unknown as DeviceMotionPermissionEvent | undefined;
+      if (motionEvent && typeof motionEvent.requestPermission === "function") {
+        motionEvent
           .requestPermission()
-          .then((state: string) => {
+          .then((state) => {
             if (state === "granted") {
               window.addEventListener("deviceorientation", handleDeviceOrientation);
             }
@@ -348,16 +352,18 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
               <div className="pc-user-info">
                 <div className="pc-user-details">
                   <div className="pc-mini-avatar">
-                    <img
-                      src={miniAvatarUrl || avatarUrl}
-                      alt={`${name} mini avatar`}
-                      loading="lazy"
-                      onError={(e) => {
-                        const t = e.currentTarget;
-                        t.style.opacity = "0.5";
-                        t.src = avatarUrl;
-                      }}
-                    />
+                    {(miniAvatarUrl || avatarUrl) && (
+                      <img
+                        src={miniAvatarUrl || avatarUrl}
+                        alt={`${name} mini avatar`}
+                        loading="lazy"
+                        onError={(e) => {
+                          const t = e.currentTarget;
+                          t.style.opacity = "0.5";
+                          t.src = avatarUrl;
+                        }}
+                      />
+                    )}
                   </div>
                   <div className="pc-user-text">
                     <div className="pc-handle">@{handle}</div>

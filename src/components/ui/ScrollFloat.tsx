@@ -50,7 +50,7 @@ const ScrollFloat = ({
 
     const charElements = el.querySelectorAll(".char");
 
-    gsap.fromTo(
+    const anim = gsap.fromTo(
       charElements,
       {
         willChange: "opacity, transform",
@@ -77,6 +77,13 @@ const ScrollFloat = ({
         },
       }
     );
+
+    return () => {
+      if (anim.scrollTrigger) {
+        anim.scrollTrigger.kill();
+      }
+      anim.kill();
+    };
   }, [scrollContainerRef, animationDuration, ease, scrollStart, scrollEnd, stagger]);
 
   return (
