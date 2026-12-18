@@ -1,13 +1,56 @@
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import { GraduationCap, MapPin, Terminal } from "lucide-react";
-import { bioHighlights, personalInfo } from "@/lib/data";
+import { bioHighlights, personalInfo, type BioStatItem } from "@/lib/data";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { SectionHeading } from "./SectionHeading";
 
+function CountUpValue({ item }: { item: BioStatItem }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const [displayValue, setDisplayValue] = useState(item.value);
+
+  useEffect(() => {
+    if (!inView || item.numericTarget === undefined) return;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) {
+      setDisplayValue(item.value);
+      return;
+    }
+
+    const target = item.numericTarget;
+    const decimals = item.decimals ?? 0;
+    const suffix = item.suffix ?? "";
+    const duration = 900;
+    const start = performance.now();
+    let frameId = 0;
+
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const progress = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = target * eased;
+      setDisplayValue(`${current.toFixed(decimals)}${suffix}`);
+      if (progress < 1) {
+        frameId = requestAnimationFrame(tick);
+      } else {
+        setDisplayValue(item.value);
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [inView, item]);
+
+  return <span ref={ref}>{displayValue}</span>;
+}
+
 export function About() {
   return (
-    <section id="about" className="pt-24 pb-10 md:pt-28 md:pb-12">
-      <div className="container max-w-6xl">
+    <section id="about" className="ds-section">
+      <div className="ds-container">
         <SectionHeading
           eyebrow="About & Core Stack"
           title="Engineering reliable systems with clean architecture"
@@ -15,28 +58,28 @@ export function About() {
         />
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-4"
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
         >
           {/* Main Bio Card */}
-          <SpotlightCard className="lg:col-span-8 p-6 sm:p-8">
+          <SpotlightCard className="lg:col-span-8 h-full p-6 sm:p-8">
             <div className="flex flex-col justify-between h-full gap-6">
               <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1">
-                  <Terminal className="h-3.5 w-3.5 text-cyan-400" />
-                  <span className="font-mono text-xs text-slate-300">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1">
+                  <Terminal className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+                  <span className="font-mono text-xs text-[var(--text-secondary)]">
                     profile.summary
                   </span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-100">
+                <h3 className="text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
                   Junior Full Stack Developer crafting HealthTech, Fintech &amp; HRMS platforms.
                 </h3>
 
-                <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
+                <p className="text-base text-[var(--text-secondary)] leading-[1.65]">
                   Currently working at CTL Lab in Airoli, Navi Mumbai, building
                   Nurturist — a patient-facing TWA &amp; PWA for doorstep blood
                   sample collection, Zoom-powered Dietician &amp; Yoga sessions,
@@ -46,13 +89,13 @@ export function About() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 border-t border-white/[0.07] text-xs sm:text-sm text-slate-300">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 border-t border-[var(--border)] text-sm text-[var(--text-secondary)]">
                 <span className="inline-flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-cyan-400 shrink-0" />
+                  <MapPin className="h-4 w-4 text-[var(--text-muted)] shrink-0" />
                   {personalInfo.location}
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <GraduationCap className="h-4 w-4 text-indigo-400 shrink-0" />
+                  <GraduationCap className="h-4 w-4 text-[var(--text-muted)] shrink-0" />
                   {personalInfo.educationHighlight}
                 </span>
               </div>
@@ -60,31 +103,26 @@ export function About() {
           </SpotlightCard>
 
           {/* Compact Metrics Bento Card */}
-          <SpotlightCard
-            spotlightColor="rgba(99, 102, 241, 0.18)"
-            className="lg:col-span-4 p-6 sm:p-8"
-          >
+          <SpotlightCard className="lg:col-span-4 h-full p-6 sm:p-8">
             <div className="flex flex-col justify-between h-full gap-5">
               <div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-indigo-300">
-                  Snapshot
-                </span>
-                <h3 className="mt-1 text-lg font-semibold text-slate-100">
+                <span className="ds-eyebrow">Snapshot</span>
+                <h3 className="mt-1.5 text-lg font-semibold text-[var(--text-primary)]">
                   Production &amp; Academic Track
                 </h3>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {bioHighlights.map((item) => (
                   <div
                     key={item.label}
-                    className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3"
+                    className="flex items-center justify-between rounded-[12px] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-3"
                   >
-                    <span className="font-mono text-xs text-slate-400">
+                    <span className="font-mono text-xs text-[var(--text-muted)]">
                       {item.label}
                     </span>
-                    <span className="text-sm font-semibold text-slate-100">
-                      {item.value}
+                    <span className="text-sm font-semibold text-[var(--text-primary)] tabular-nums">
+                      <CountUpValue item={item} />
                     </span>
                   </div>
                 ))}

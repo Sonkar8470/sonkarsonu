@@ -3,61 +3,193 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sonu Sonkar — Full Stack Developer | React, NestJS & Neo4j</title>
+    <title>Sonu Sonkar — Full Stack Developer | React, NestJS</title>
     <meta
       name="description"
-      content="Portfolio of Sonu Sonkar — Full Stack Developer building scalable Fintech, HRMS & Retail POS systems with React, TypeScript, Node.js, NestJS, and Neo4j."
+      content="Full Stack Developer in Navi Mumbai, India building HealthTech, Fintech & HRMS products with React, Next.js, TypeScript, NestJS, PostgreSQL & Neo4j."
     />
     <meta name="author" content="Sonu Sonkar" />
-    <meta name="theme-color" content="#07090F" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="theme-color" content="#05070D" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var prefersLight =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: light)").matches;
+          var theme = stored === "light" || stored === "dark"
+            ? stored
+            : prefersLight
+              ? "light"
+              : "dark";
+          var root = document.documentElement;
+          root.classList.remove("light", "dark");
+          root.classList.add(theme);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="canonical" href="https://sonkar8470.github.io/sonkarsonu/" />
 
-    <meta property="og:title" content="Sonu Sonkar — Full Stack Developer" />
+    <!-- Favicons & PWA Manifest -->
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="%BASE_URL%favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sonkar8470.github.io/sonkarsonu/" />
+    <meta property="og:site_name" content="sonu.dev" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Sonu Sonkar — Full Stack Developer | React, NestJS" />
     <meta
       property="og:description"
-      content="Full Stack Developer building scalable Fintech, HRMS & Retail POS systems."
+      content="Full Stack Developer in Navi Mumbai, India building HealthTech, Fintech & HRMS products with React, Next.js, TypeScript, NestJS, PostgreSQL & Neo4j."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="%BASE_URL%assets/hero-bg.png" />
+    <meta
+      property="og:image"
+      content="https://sonkar8470.github.io/sonkarsonu/assets/og-card.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sonu Sonkar — Full Stack Developer portfolio preview" />
 
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sonu Sonkar — Full Stack Developer" />
+    <meta name="twitter:title" content="Sonu Sonkar — Full Stack Developer | React, NestJS" />
     <meta
       name="twitter:description"
-      content="Full Stack Developer building scalable Fintech, HRMS & Retail POS systems."
+      content="Full Stack Developer in Navi Mumbai, India building HealthTech, Fintech & HRMS products with React, Next.js, TypeScript, NestJS, PostgreSQL & Neo4j."
     />
-    <meta name="twitter:image" content="%BASE_URL%assets/hero-bg.png" />
+    <meta
+      name="twitter:image"
+      content="https://sonkar8470.github.io/sonkarsonu/assets/og-card.png"
+    />
 
+    <!-- Structured Data (Person, WebSite, Projects) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Sonu Sonkar",
-        "jobTitle": "Full Stack Developer",
-        "url": "/",
-        "email": "sonusonkar8407@gmail.com",
-        "telephone": "+91-8855092596",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Ulhasnagar",
-          "addressRegion": "Maharashtra",
-          "addressCountry": "IN"
-        },
-        "sameAs": [
-          "https://github.com/Sonkar8470",
-          "https://linkedin.com/in/sonkarsonu"
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://sonkar8470.github.io/sonkarsonu/#person",
+            "name": "Sonu Sonkar",
+            "jobTitle": "Full Stack Developer",
+            "url": "https://sonkar8470.github.io/sonkarsonu/",
+            "image": "https://sonkar8470.github.io/sonkarsonu/assets/profile.webp",
+            "email": "mailto:sonusonkar8407@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Ulhasnagar",
+              "addressRegion": "Maharashtra",
+              "addressCountry": "IN"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "CTL Lab",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Airoli, Navi Mumbai",
+                "addressRegion": "Maharashtra",
+                "addressCountry": "IN"
+              }
+            },
+            "alumniOf": [
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Wilson College, Mumbai"
+              },
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Kurukshetra University"
+              }
+            ],
+            "knowsAbout": [
+              "React",
+              "Next.js",
+              "TypeScript",
+              "NestJS",
+              "Node.js",
+              "PostgreSQL",
+              "Neo4j",
+              "Redis",
+              "Tailwind CSS",
+              "PWA",
+              "TWA"
+            ],
+            "sameAs": [
+              "https://linkedin.com/in/sonkarsonu",
+              "https://github.com/Sonkar8470"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://sonkar8470.github.io/sonkarsonu/#website",
+            "url": "https://sonkar8470.github.io/sonkarsonu/",
+            "name": "Sonu Sonkar — Full Stack Developer",
+            "description": "Portfolio of Sonu Sonkar — Full Stack Developer building HealthTech, Fintech & HRMS products.",
+            "publisher": {
+              "@id": "https://sonkar8470.github.io/sonkarsonu/#person"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Nurturist",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "Web, Android (TWA)",
+            "url": "https://nurturist.ctllab.in/",
+            "description": "Web application, PWA, and Android TWA for doorstep blood sample collection and Dietician & Yoga Zoom sessions.",
+            "author": { "@id": "https://sonkar8470.github.io/sonkarsonu/#person" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Nurturist OPS Portal",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "description": "Internal operations and dispatch hub backed by dual PostgreSQL databases and Redis.",
+            "author": { "@id": "https://sonkar8470.github.io/sonkarsonu/#person" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "FreshMart POS",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://sonkar8470.github.io/freshmart-pos/",
+            "description": "Multi-module retail POS and store management suite with billing, spoilage tracking, inventory, and analytics.",
+            "author": { "@id": "https://sonkar8470.github.io/sonkarsonu/#person" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "CCS Agent & Member Hub",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Web",
+            "description": "Role-based cooperative fintech platform with agent collection dashboards and PAN/Aadhaar KYC workflows.",
+            "author": { "@id": "https://sonkar8470.github.io/sonkarsonu/#person" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "HRMS Platform",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "description": "Enterprise HR management system with automated leave accruals, attendance, payroll, and WebSocket notifications.",
+            "author": { "@id": "https://sonkar8470.github.io/sonkarsonu/#person" }
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "BhaktiGurukul",
+            "url": "https://sonkar8470.github.io/BhaktiGurukul/",
+            "description": "Spiritual learning platform and role-gated Admin CMS with courses, events, and rich-text blog editor.",
+            "author": { "@id": "https://sonkar8470.github.io/sonkarsonu/#person" }
+          }
         ]
       }
     </script>
   </head>
 
-  <body class="bg-[#07090F] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
-    <div id="root"></div>
+  <body class="antialiased">
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

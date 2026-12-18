@@ -3,50 +3,68 @@ import { cn } from "@/lib/utils";
 
 interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
-  spotlightColor?: string;
+  featured?: boolean;
+  enableTilt?: boolean;
 }
 
 /**
- * Elevated obsidian card with a subtle cursor-tracking radial spotlight border glow.
+ * Elevated surface card using design-system tokens (--surface-1 / --surface-2),
+ * 20px radius, 1px border, and optional reduced-motion-safe 3D tilt.
  */
 export function SpotlightCard({
   children,
   className,
-  spotlightColor = "rgba(6, 182, 212, 0.16)",
+  featured = false,
+  enableTilt = false,
   ...props
 }: SpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [opacity, setOpacity] = useState(0);
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (!enableTilt || !cardRef.current) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     const rect = cardRef.current.getBoundingClientRect();
-    setPosition({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    setTilt({
+      rotateX: ((centerY - y) / centerY) * 2,
+      rotateY: ((x - centerX) / centerX) * 2,
     });
+  };
+
+  const handleMouseLeave = () => {
+    if (enableTilt) {
+      setTilt({ rotateX: 0, rotateY: 0 });
+    }
   };
 
   return (
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setOpacity(1)}
-      onMouseLeave={() => setOpacity(0)}
+      onMouseLeave={handleMouseLeave}
+      style={
+        enableTilt
+          ? {
+              transform: `perspective(1000px) rotateX(${tilt.rotateX.toFixed(2)}deg) rotateY(${tilt.rotateY.toFixed(2)}deg)`,
+            }
+          : undefined
+      }
       className={cn(
-        "group relative overflow-hidden rounded-2xl bg-[#0D111A] border border-white/[0.08] transition-all duration-300 hover:border-white/[0.16] hover:-translate-y-0.5",
+        featured ? "ds-card-featured" : "ds-card",
+        "overflow-hidden",
         className
       )}
       {...props}
     >
-      <div
-        className="pointer-events-none absolute -inset-px transition-opacity duration-300"
-        style={{
-          opacity,
-          background: `radial-gradient(480px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 60%)`,
-        }}
-      />
       <div className="relative z-10 h-full">{children}</div>
     </div>
   );

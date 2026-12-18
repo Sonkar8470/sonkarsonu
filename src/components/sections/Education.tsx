@@ -1,71 +1,106 @@
 import { motion } from "framer-motion";
-import { Award, GraduationCap } from "lucide-react";
+import { Award, ExternalLink, GraduationCap } from "lucide-react";
 import { certifications, educationList } from "@/lib/data";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { SectionHeading } from "./SectionHeading";
 
 export function Education() {
+  const primaryEdus = educationList.filter((e) => !e.compact);
+  const compactEdu = educationList.find((e) => e.compact);
+
   return (
-    <section id="education" className="pb-24">
-      <div className="container max-w-6xl">
+    <section
+      id="education"
+      className="ds-section border-t border-[var(--border)]"
+    >
+      <div className="ds-container">
+        <SectionHeading
+          eyebrow="Credentials"
+          title="Education & certifications"
+          description="Academic foundation in Information Technology paired with verified web and JavaScript credentials."
+        />
+
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-4"
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
         >
           {/* Education Strip */}
-          <SpotlightCard className="lg:col-span-7 p-6">
-            <div className="flex items-center gap-2.5 mb-5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-400/20 bg-cyan-500/10 text-cyan-300">
-                <GraduationCap className="h-4 w-4" />
-              </span>
+          <SpotlightCard className="lg:col-span-6 h-full p-6">
+            <div className="flex flex-col justify-between h-full gap-4">
               <div>
-                <h3 className="text-base font-semibold text-slate-100">
-                  Education
-                </h3>
-                <p className="font-mono text-[11px] text-slate-400">
-                  Academic Foundation
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {educationList.map((edu) => (
-                <div
-                  key={edu.degree}
-                  className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 flex flex-col justify-between gap-3"
-                >
+                <div className="flex items-center gap-2.5 mb-5">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-[12px] border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-secondary)]">
+                    <GraduationCap className="h-4 w-4" />
+                  </span>
                   <div>
-                    <h4 className="text-sm font-semibold text-slate-100">
-                      {edu.degree}
-                    </h4>
-                    <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                      {edu.institution}
+                    <h3 className="text-base font-semibold text-[var(--text-primary)]">
+                      Education
+                    </h3>
+                    <p className="font-mono text-xs text-[var(--text-muted)]">
+                      Academic Foundation
                     </p>
                   </div>
-                  <span className="inline-flex w-fit rounded-md border border-cyan-400/20 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[11px] text-cyan-300">
-                    {edu.meta}
+                </div>
+
+                <div className="space-y-3">
+                  {primaryEdus.map((edu, idx) => (
+                    <div
+                      key={edu.degree}
+                      className="rounded-[12px] border border-[var(--border)] bg-[var(--surface-2)] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                    >
+                      <div>
+                        <h4 className="text-sm font-semibold text-[var(--text-primary)]">
+                          {edu.degree}
+                        </h4>
+                        <p className="text-xs text-[var(--text-secondary)] mt-1">
+                          {edu.institution}
+                        </p>
+                      </div>
+                      <span
+                        className={
+                          idx === 1
+                            ? "ds-pill shrink-0 w-fit text-[var(--highlight)]"
+                            : "ds-pill shrink-0 w-fit"
+                        }
+                      >
+                        {edu.meta}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Single-line compressed 12th Commerce */}
+              {compactEdu && (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-xs">
+                  <span className="font-medium text-[var(--text-secondary)] truncate">
+                    {compactEdu.degree} ·{" "}
+                    <span className="text-[var(--text-muted)] font-normal">
+                      {compactEdu.institution}
+                    </span>
+                  </span>
+                  <span className="font-mono text-xs text-[var(--text-muted)] shrink-0">
+                    {compactEdu.meta}
                   </span>
                 </div>
-              ))}
+              )}
             </div>
           </SpotlightCard>
 
           {/* Certifications Strip */}
-          <SpotlightCard
-            spotlightColor="rgba(99, 102, 241, 0.18)"
-            className="lg:col-span-5 p-6"
-          >
+          <SpotlightCard className="lg:col-span-6 h-full p-6">
             <div className="flex items-center gap-2.5 mb-5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-indigo-400/20 bg-indigo-500/10 text-indigo-300">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-[12px] border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-secondary)]">
                 <Award className="h-4 w-4" />
               </span>
               <div>
-                <h3 className="text-base font-semibold text-slate-100">
+                <h3 className="text-base font-semibold text-[var(--text-primary)]">
                   Certifications
                 </h3>
-                <p className="font-mono text-[11px] text-slate-400">
+                <p className="font-mono text-xs text-[var(--text-muted)]">
                   Verified Credentials
                 </p>
               </div>
@@ -75,19 +110,26 @@ export function Education() {
               {certifications.map((cert) => (
                 <div
                   key={cert.title}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3"
+                  className="flex items-center justify-between gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-3"
                 >
-                  <div>
-                    <p className="text-sm font-medium text-slate-100">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-[var(--text-primary)]">
                       {cert.title}
                     </p>
-                    <p className="font-mono text-[11px] text-slate-400 mt-0.5">
-                      {cert.issuer}
+                    <p className="font-mono text-xs text-[var(--text-muted)] mt-0.5">
+                      {cert.issuer} · {cert.year}
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-md border border-indigo-400/25 bg-indigo-500/10 px-2 py-0.5 font-mono text-[11px] text-indigo-300">
-                    {cert.year}
-                  </span>
+                  <a
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Verify ${cert.title} credential on ${cert.issuer}`}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border)] bg-transparent px-3 py-1 font-mono text-xs text-[var(--accent)] hover:border-[var(--accent)] transition-colors duration-200"
+                  >
+                    Credential
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
                 </div>
               ))}
             </div>

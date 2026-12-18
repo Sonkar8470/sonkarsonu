@@ -11,17 +11,16 @@ export default {
   ],
   prefix: "",
   theme: {
-    container: {
-      center: true,
-      padding: {
-        DEFAULT: "1.25rem",
-        sm: "2rem",
-        lg: "3rem",
+      container: {
+        center: true,
+        padding: {
+          DEFAULT: "1.25rem",
+          sm: "2rem",
+        },
+        screens: {
+          "2xl": "1200px",
+        },
       },
-      screens: {
-        "2xl": "1280px",
-      },
-    },
     extend: {
       fontFamily: {
         sans: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],

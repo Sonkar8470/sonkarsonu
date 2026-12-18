@@ -9,23 +9,19 @@ interface SectionHeadingProps {
 export function SectionHeading({ eyebrow, title, description }: SectionHeadingProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
       className="max-w-2xl mb-12 md:mb-14"
     >
-      <div className="inline-flex items-center gap-2 mb-3">
-        <span className="h-px w-6 bg-gradient-to-r from-cyan-400 to-indigo-500" />
-        <span className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-400">
-          {eyebrow}
-        </span>
+      <div className="inline-flex items-center gap-2.5 mb-3">
+        <span className="h-px w-5 bg-[var(--accent)]" aria-hidden="true" />
+        <span className="ds-eyebrow">{eyebrow}</span>
       </div>
-      <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-slate-50">
-        {title}
-      </h2>
+      <h2 className="text-[var(--text-primary)]">{title}</h2>
       {description && (
-        <p className="mt-3 text-base text-slate-400 leading-relaxed">
+        <p className="mt-4 text-base sm:text-[17px] text-[var(--text-secondary)] leading-[1.65]">
           {description}
         </p>
       )}

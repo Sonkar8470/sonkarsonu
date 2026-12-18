@@ -1,0 +1,22 @@
+{
+  "name": "Sonu Sonkar — Full Stack Developer",
+  "short_name": "sonu.dev",
+  "description": "Portfolio of Sonu Sonkar — Full Stack Developer building HealthTech, Fintech & HRMS products with React, Next.js, TypeScript, NestJS, PostgreSQL & Neo4j.",
+  "start_url": "/sonkarsonu/",
+  "scope": "/sonkarsonu/",
+  "display": "standalone",
+  "background_color": "#07090F",
+  "theme_color": "#07090F",
+  "icons": [
+    {
+      "src": "/sonkarsonu/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/sonkarsonu/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
