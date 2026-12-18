@@ -1,43 +1,48 @@
-import { Github, Linkedin, Mail, ArrowUp, Heart } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 
-export const Footer = () => {
-  const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+export function Footer() {
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/5 py-10 px-6 md:px-12 relative">
-      <div className="container max-w-6xl flex flex-col md:flex-row items-center justify-between gap-6">
-        <p className="text-sm text-muted-foreground flex items-center gap-1.5">
-          © 2026 {personalInfo.name}. Built with React &
-          <Heart className="w-3.5 h-3.5 text-primary fill-primary" />
-        </p>
+    <footer className="border-t border-white/[0.06] bg-[#07090F] py-8">
+      <div className="container max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-3 text-xs text-slate-400">
+          <span className="font-mono text-slate-200">{personalInfo.brand}</span>
+          <span className="text-slate-600">•</span>
+          <span>
+            &copy; {year} {personalInfo.name}. Built with React &amp; TypeScript.
+          </span>
+        </div>
 
-        <div className="flex items-center gap-4">
-          {[
-            { Icon: Github, href: personalInfo.github, label: "GitHub" },
-            { Icon: Linkedin, href: personalInfo.linkedin, label: "LinkedIn" },
-            { Icon: Mail, href: `mailto:${personalInfo.email}`, label: "Email" },
-          ].map(({ Icon, href, label }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="text-muted-foreground hover:text-primary transition-colors"
-            >
-              <Icon className="w-5 h-5" />
-            </a>
-          ))}
-          <button
-            onClick={scrollTop}
-            aria-label="Back to top"
-            className="ml-2 w-9 h-9 rounded-full bg-gradient-primary flex items-center justify-center shadow-glow hover:scale-110 transition-transform"
+        <div className="flex items-center gap-3">
+          <a
+            href={personalInfo.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="text-slate-400 hover:text-cyan-300 transition-colors"
           >
-            <ArrowUp className="w-4 h-4 text-primary-foreground" />
-          </button>
+            <Linkedin className="h-4 w-4" />
+          </a>
+          <a
+            href={personalInfo.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="text-slate-400 hover:text-slate-100 transition-colors"
+          >
+            <Github className="h-4 w-4" />
+          </a>
+          <a
+            href={`mailto:${personalInfo.email}`}
+            aria-label="Email"
+            className="text-slate-400 hover:text-indigo-300 transition-colors"
+          >
+            <Mail className="h-4 w-4" />
+          </a>
         </div>
       </div>
     </footer>
   );
-};
+}

@@ -1,55 +1,91 @@
 import { motion } from "framer-motion";
-import { skills } from "@/lib/data";
-import { SectionHeading } from "./SectionHeading";
+import { Code2, Database, Layout, Server, Sparkles } from "lucide-react";
+import { skillCategories, type SkillCategory } from "@/lib/data";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { cn } from "@/lib/utils";
 
-const categoryColors: Record<string, string> = {
-  Languages: "from-blue-500/20 to-cyan-500/20 border-blue-400/30 text-blue-200",
-  Frameworks: "from-violet-500/20 to-fuchsia-500/20 border-violet-400/30 text-violet-200",
-  Databases: "from-emerald-500/20 to-teal-500/20 border-emerald-400/30 text-emerald-200",
-  Tools: "from-amber-500/20 to-orange-500/20 border-amber-400/30 text-amber-200",
-  Concepts: "from-rose-500/20 to-pink-500/20 border-rose-400/30 text-rose-200",
+const iconMap: Record<SkillCategory["iconName"], React.ElementType> = {
+  code: Code2,
+  layout: Layout,
+  server: Server,
+  sparkles: Sparkles,
+  database: Database,
 };
 
-export const Skills = () => (
-  <section id="skills" className="section-padding relative">
-    <div className="container max-w-6xl">
-      <SectionHeading
-        eyebrow="02 / Skills"
-        title="Tech Stack"
-        description="The tools and technologies I use to bring ideas to production."
-      />
+const gridSpanMap: Record<string, string> = {
+  languages: "md:col-span-6 lg:col-span-5",
+  frontend: "md:col-span-6 lg:col-span-7",
+  backend: "md:col-span-6 lg:col-span-6",
+  "databases-tools": "md:col-span-6 lg:col-span-6",
+};
 
-      <div className="space-y-8">
-        {skills.map((group, gi) => (
-          <motion.div
-            key={group.category}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.4, delay: gi * 0.05 }}
-            className="glass-card p-6 md:p-8"
-          >
-            <h3 className="font-mono text-sm uppercase tracking-wider text-muted-foreground mb-4">
-              {group.category}
-            </h3>
-            <div className="flex flex-wrap gap-3">
-              {group.items.map((skill, i) => (
-                <motion.span
-                  key={skill}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.2, delay: i * 0.03 }}
-                  whileHover={{ y: -3, scale: 1.05 }}
-                  className={`bg-gradient-to-br ${categoryColors[group.category]} backdrop-blur-sm border rounded-full px-4 py-2 text-sm font-medium cursor-default transition-shadow hover:shadow-glow`}
+export function Skills() {
+  return (
+    <section id="skills" className="pb-24 pt-2">
+      <div className="container max-w-6xl">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+          {skillCategories.map((category, idx) => {
+            const Icon = iconMap[category.iconName];
+            const isCyan = category.accent === "cyan";
+
+            return (
+              <motion.div
+                key={category.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{
+                  duration: 0.4,
+                  delay: idx * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={cn("col-span-1", gridSpanMap[category.id])}
+              >
+                <SpotlightCard
+                  spotlightColor={
+                    isCyan
+                      ? "rgba(6, 182, 212, 0.16)"
+                      : "rgba(99, 102, 241, 0.18)"
+                  }
+                  className="h-full p-6"
                 >
-                  {skill}
-                </motion.span>
-              ))}
-            </div>
-          </motion.div>
-        ))}
+                  <div className="flex items-start justify-between gap-3 mb-5">
+                    <div>
+                      <h3 className="text-base font-semibold text-slate-100">
+                        {category.title}
+                      </h3>
+                      <p className="text-xs text-slate-400 mt-0.5">
+                        {category.subtitle}
+                      </p>
+                    </div>
+                    <span
+                      className={cn(
+                        "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border",
+                        isCyan
+                          ? "border-cyan-400/20 bg-cyan-500/10 text-cyan-300"
+                          : "border-indigo-400/20 bg-indigo-500/10 text-indigo-300"
+                      )}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {category.items.map((skill) => (
+                      <span
+                        key={skill}
+                        className="inline-flex items-center rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-xs text-slate-300 hover:border-cyan-400/30 hover:text-slate-100 transition-colors"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </SpotlightCard>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+}

@@ -1,195 +1,396 @@
+export interface NavLinkItem {
+  label: string;
+  href: string;
+}
+
+export interface SkillCategory {
+  id: string;
+  title: string;
+  subtitle: string;
+  iconName: "code" | "layout" | "server" | "sparkles" | "database";
+  accent: "cyan" | "indigo";
+  items: string[];
+}
+
+export interface ProjectGalleryItem {
+  src: string;
+  label: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image?: string;
+  gallery?: ProjectGalleryItem[];
+  iconName?: "book" | "activity" | "ops";
+  stack: string[];
+  highlights: string[];
+  category: string;
+  featured?: boolean;
+  repoUrl?: string;
+  liveUrl?: string;
+}
+
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  location: string;
+  duration: string;
+  type: string;
+  stack: string[];
+  bullets: string[];
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  location: string;
+  meta: string;
+}
+
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+  year: string;
+}
+
 export const personalInfo = {
   name: "Sonu Sonkar",
-  title: "Full-Stack Software Developer",
-  tagline: "Building scalable web apps, from HRMS platforms to fintech systems.",
-  location: "Mumbai, Maharashtra",
+  brand: "sonu.dev",
+  initials: "SS",
+  availability: "Available for Full-Stack Roles",
+  headlineRole: "Full Stack Developer",
+  headlineSummary:
+    "building scalable HealthTech, Fintech, HRMS & Retail systems.",
+  subheadline:
+    "Junior Full Stack Developer at CTL Lab (Airoli) with 1+ year of production experience building TWA/PWA apps, OPS portals, Fintech, and HRMS platforms with React, TypeScript, Node.js, and NestJS.",
+  location: "Ulhasnagar, Maharashtra, India",
+  shortLocation: "Ulhasnagar, Maharashtra",
   email: "sonusonkar8407@gmail.com",
-  phone: "+91 8855092596",
+  phone: "+91-8855092596",
   github: "https://github.com/Sonkar8470",
-  linkedin: "https://linkedin.com/in/sonkarsonu/",
-  roles: [
-    "Full-Stack Developer",
-    2000,
-    "React & TypeScript Engineer",
-    2000,
-    "NestJS & Node.js Developer",
-    2000,
-  ],
-};
+  linkedin: "https://linkedin.com/in/sonkarsonu",
+  linkedinDisplay: "linkedin.com/in/sonkarsonu",
+  educationHighlight: "B.Sc. IT, Wilson College, Mumbai — 9.56 CGPA",
+} as const;
 
-export const stats = [
-  { value: "9+", label: "Months Experience" },
-  { value: "3", label: "Production Projects" },
-  { value: "9.5", label: "CGPA · B.Sc. IT" },
-];
-
-export const aboutText = [
-  "I'm a Full-Stack Developer with hands-on experience building production-grade platforms across HRMS, fintech, and analytics domains.",
-  "I specialize in TypeScript, React, NestJS, and graph databases like Neo4j — delivering scalable systems that automate complex business workflows.",
-  "I love turning ambiguous requirements into clean, performant interfaces backed by robust APIs and thoughtful data models.",
-];
-
-export const skills = [
-  {
-    category: "Languages",
-    items: ["JavaScript (ES6+)", "TypeScript", "Python", "HTML5", "CSS3"],
-  },
-  {
-    category: "Frameworks",
-    items: ["ReactJS", "Node.js", "Express.js", "NestJS", "Tailwind CSS"],
-  },
-  {
-    category: "Databases",
-    items: ["PostgreSQL", "MongoDB", "Neo4j", "MySQL"],
-  },
-  {
-    category: "Tools",
-    items: ["Git", "GitHub", "Power BI", "MinIO", "MySQL Workbench"],
-  },
-  {
-    category: "Concepts",
-    items: ["REST API", "RBAC", "DBMS", "Agile", "Data Analytics"],
-  },
-];
-
-export const experiences = [
-  {
-    role: "Software Developer Intern",
-    company: "Trishvi Fintech Solutions Pvt. Ltd.",
-    duration: "Jul 2025 – Apr 2026",
-    location: "Mumbai",
-    stack: ["NestJS", "Neo4j", "ReactJS", "TypeScript", "MinIO"],
-    bullets: [
-      "Built a production HRMS platform covering onboarding, attendance, payroll, and leave management.",
-      "Reduced manual HR operations by ~50% through workflow automation and policy-driven approvals.",
-      "Designed a scalable backend using Neo4j graph database supporting 100–200 employees.",
-      "Built CCS Member Hub with real-time dashboards and transaction systems.",
-      "Integrated KYC workflows including PAN, GST, and Aadhaar/DigiLocker verification.",
-      "Implemented RBAC and token-based access for external user onboarding.",
-    ],
-  },
-  {
-    role: "Data Analyst Intern",
-    company: "Postulate Info Tech Pvt. Ltd.",
-    duration: "Feb 2025 – Mar 2025",
-    location: "Remote",
-    stack: ["Excel", "SQL", "Power BI"],
-    bullets: [
-      "Cleaned and transformed large datasets for stakeholder consumption.",
-      "Built interactive Power BI dashboards surfacing key business KPIs.",
-      "Collaborated with cross-functional teams to define analytics requirements.",
-    ],
-  },
-];
-
-export type ProjectCategory = "frontend" | "backend" | "mini";
-
-export const projects: {
-  title: string;
-  url: string;
-  stack: string[];
-  description: string;
-  category: ProjectCategory;
-}[] = [
-  {
-    title: "HRMS Platform",
-    url: "https://hrms-portal.trishvifintech.com",
-    stack: ["NestJS", "Neo4j", "ReactJS", "TypeScript", "MinIO"],
-    description:
-      "Full employee lifecycle management — onboarding, attendance, payroll, leave approvals, and document management with RBAC and policy-driven workflows.",
-    category: "backend",
-  },
-  {
-    title: "CCS Member Hub",
-    url: "http://ccs-member-uat.synra.in",
-    stack: ["ReactJS", "TypeScript", "NestJS", "REST APIs"],
-    description:
-      "Role-based fintech app for agent collections and customer self-service, featuring real-time dashboards, transaction systems, and account sync.",
-    category: "frontend",
-  },
-  {
-    title: "TRMS CCS Admin",
-    url: "http://ccs-admin-uat.synra.in",
-    stack: ["ReactJS", "TypeScript", "NestJS", "KYC APIs"],
-    description:
-      "Multi-step admin onboarding with KYC verification (PAN, GST, Aadhaar), draft recovery, and token-based access for external users.",
-    category: "frontend",
-  },
-  {
-    title: "Portfolio Website",
-    url: "https://github.com/Sonkar8470",
-    stack: ["ReactJS", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    description:
-      "Premium dark-themed personal portfolio with glassmorphism, fluid cursor effects, scroll-triggered animations, and interactive 3D backgrounds.",
-    category: "frontend",
-  },
-  {
-    title: "REST API Boilerplate",
-    url: "https://github.com/Sonkar8470",
-    stack: ["NestJS", "PostgreSQL", "JWT", "TypeScript"],
-    description:
-      "Production-ready Node.js API starter with RBAC, JWT authentication, request validation, modular architecture, and Swagger documentation.",
-    category: "backend",
-  },
-  {
-    title: "Weather Dashboard",
-    url: "https://github.com/Sonkar8470",
-    stack: ["JavaScript", "HTML5", "CSS3", "OpenWeather API"],
-    description:
-      "Lightweight weather app with city search, current conditions, and 5-day forecast powered by the OpenWeather API.",
-    category: "mini",
-  },
-  {
-    title: "Task Tracker",
-    url: "https://github.com/Sonkar8470",
-    stack: ["ReactJS", "TypeScript", "LocalStorage"],
-    description:
-      "Minimal kanban-style to-do tracker with drag-and-drop, filters, and persistent local storage — built to practice React state patterns.",
-    category: "mini",
-  },
-  {
-    title: "URL Shortener",
-    url: "https://github.com/Sonkar8470",
-    stack: ["Node.js", "Express", "MongoDB"],
-    description:
-      "Compact URL shortener service with custom aliases, click analytics, and base62 hash generation — a focused backend mini project.",
-    category: "mini",
-  },
-];
-
-export const education = [
-  {
-    degree: "B.Sc. Information Technology",
-    institution: "Wilson College, University of Mumbai",
-    year: "2025",
-    score: "9.5 / 10 CGPA",
-  },
-  {
-    degree: "HSC",
-    institution: "Maharashtra State Board",
-    year: "2022",
-    score: "76.50%",
-  },
-  {
-    degree: "SSC",
-    institution: "Maharashtra State Board",
-    year: "2020",
-    score: "78.20%",
-  },
-];
-
-export const certifications = [
-  { name: "Responsive Web Design", issuer: "freeCodeCamp" },
-  { name: "JavaScript Algorithms & Data Structures", issuer: "freeCodeCamp" },
-  { name: "The Complete JavaScript Course 2025", issuer: "Udemy" },
-  { name: "Node.js, Express, MongoDB & More", issuer: "Udemy" },
-];
-
-export const navLinks = [
+export const navLinks: NavLinkItem[] = [
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
-  { label: "Education", href: "#education" },
+  { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
+];
+
+export const bioHighlights = [
+  { label: "Experience", value: "1+ Yr Production" },
+  { label: "Current Role", value: "CTL Lab · Airoli" },
+  { label: "Academic", value: "9.56 CGPA" },
+  { label: "Focus", value: "HealthTech · Fintech · HRMS" },
+] as const;
+
+export const skillCategories: SkillCategory[] = [
+  {
+    id: "languages",
+    title: "Languages",
+    subtitle: "Type-safe & scripting foundations",
+    iconName: "code",
+    accent: "cyan",
+    items: ["JavaScript", "TypeScript", "Python", "HTML", "CSS"],
+  },
+  {
+    id: "frontend",
+    title: "Frontend",
+    subtitle: "High-craft interfaces & state",
+    iconName: "layout",
+    accent: "indigo",
+    items: [
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion",
+      "shadcn/ui",
+      "React Hook Form",
+      "Zod",
+    ],
+  },
+  {
+    id: "backend",
+    title: "Backend",
+    subtitle: "Scalable APIs, auth & automation",
+    iconName: "server",
+    accent: "cyan",
+    items: [
+      "Node.js",
+      "NestJS",
+      "REST APIs",
+      "WebSockets",
+      "JWT",
+      "RBAC",
+      "Scheduled Jobs",
+    ],
+  },
+  {
+    id: "databases-tools",
+    title: "Databases & Tools",
+    subtitle: "Graph, relational & DevOps tooling",
+    iconName: "database",
+    accent: "cyan",
+    items: [
+      "PostgreSQL",
+      "Neo4j",
+      "Prisma ORM",
+      "MongoDB",
+      "Redis",
+      "SQL",
+      "Docker",
+      "Git",
+      "GitHub Actions",
+      "Cloudflare",
+      "Hostinger",
+      "Postman",
+    ],
+  },
+];
+
+export const projects: ProjectItem[] = [
+  {
+    id: "ctl-patient-twa",
+    title: "Nurturist",
+    subtitle: "TWA & PWA Diagnostics & Wellness App",
+    category: "HealthTech · TWA / PWA",
+    featured: true,
+    image: "/assets/project-nurturist.png",
+    iconName: "activity",
+    description:
+      "Web application, Progressive Web App (PWA), and Android Trusted Web Activity (TWA) enabling patients to book doorstep blood sample collection and join Dietician & Yoga sessions via Zoom.",
+    highlights: [
+      "Doorstep blood sample collection & Zoom Dietician/Yoga",
+      "Dual PostgreSQL DBs, Redis caching & Cloudflare edge",
+      "Android TWA for Google Play Store & Hostinger deployment",
+    ],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "NestJS",
+      "PostgreSQL (Dual DB)",
+      "Redis",
+      "PWA / TWA (Play Store)",
+      "Cloudflare",
+      "Hostinger",
+      "Zoom API",
+    ],
+    liveUrl: "https://nurturist.ctllab.in/",
+    repoUrl: "https://github.com/Sonkar8470",
+  },
+  {
+    id: "ctl-ops-portal",
+    title: "Nurturist OPS Portal",
+    subtitle: "Operations & Dispatch Hub",
+    category: "Operations SaaS",
+    featured: true,
+    image: "/assets/project-ops-portal.png",
+    iconName: "ops",
+    description:
+      "Dedicated internal operations portal built to manage doorstep blood sample collection requests, booking lifecycles, and patient wellness session coordination.",
+    highlights: [
+      "End-to-end sample collection management",
+      "Dual PostgreSQL DB sync & operational workflows",
+      "Dietician & Yoga Zoom session administration",
+    ],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "NestJS",
+      "PostgreSQL (Dual DB)",
+      "Redis",
+      "RBAC",
+      "Cloudflare",
+      "Hostinger",
+    ],
+    repoUrl: "https://github.com/Sonkar8470",
+  },
+  {
+    id: "freshmart-pos",
+    title: "FreshMart POS",
+    subtitle: "Retail POS & Store Management Suite",
+    category: "Retail & Commerce",
+    featured: true,
+    image: "/assets/project-pos-landing.png",
+    gallery: [
+      { src: "/assets/project-pos-landing.png", label: "Landing" },
+      { src: "/assets/project-pos.png", label: "Dashboard" },
+      { src: "/assets/project-pos-billing.png", label: "POS Billing" },
+      { src: "/assets/project-pos-inventory.png", label: "Inventory" },
+      { src: "/assets/project-pos-reports.png", label: "Reports" },
+      { src: "/assets/project-pos-analytics.png", label: "Analytics" },
+      { src: "/assets/project-pos-features.png", label: "Features" },
+    ],
+    description:
+      "Multi-module POS and retail operations suite for fresh-produce stores, unifying counter billing, perishable spoilage tracking, supplier ledgers, daily cash reconciliation, and financial analytics.",
+    highlights: [
+      "Interactive POS checkout with Cash/UPI/Card & receipt previews",
+      "Spoilage logging, supplier purchase ledgers & cash reconciliation",
+      "Recharts revenue, expense & profit analytics dashboards",
+    ],
+    stack: [
+      "React 18",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Recharts",
+      "React Router",
+      "Zod",
+    ],
+    repoUrl: "https://github.com/Sonkar8470",
+  },
+  {
+    id: "ccs-hub",
+    title: "CCS Agent & Member Hub",
+    subtitle: "Collection Platform",
+    category: "Fintech Systems",
+    featured: true,
+    image: "/assets/project-fintech.png",
+    description:
+      "Role-based fintech app for cooperative societies featuring agent collection dashboards, multi-step onboarding, PAN/Aadhaar verification, and daily transaction management.",
+    highlights: [
+      "Agent collection & daily reconciliation",
+      "Multi-step KYC (PAN & Aadhaar verification)",
+      "Granular RBAC & audit-ready ledgers",
+    ],
+    stack: ["React", "TypeScript", "NestJS", "Neo4j", "RBAC"],
+    repoUrl: "https://github.com/Sonkar8470",
+  },
+  {
+    id: "hrms-platform",
+    title: "HRMS",
+    subtitle: "HR Management System",
+    category: "Enterprise SaaS",
+    image: "/assets/project-fintech.png",
+    description:
+      "Full employee lifecycle platform with attendance, payroll, leave/WFH workflows, scheduled accrual jobs, and real-time approval notifications.",
+    highlights: [
+      "Automated leave accrual cron jobs",
+      "Attendance, payroll & WFH approvals",
+      "Real-time WebSocket notifications",
+    ],
+    stack: ["NestJS", "React.js", "TypeScript", "Neo4j", "WebSockets"],
+    repoUrl: "https://github.com/Sonkar8470",
+  },
+  {
+    id: "bhaktigurukul",
+    title: "BhaktiGurukul",
+    subtitle: "Spiritual Learning Platform & Admin CMS",
+    category: "EdTech & CMS",
+    image: "/assets/project-bhaktigurukul-landing.png",
+    gallery: [
+      { src: "/assets/project-bhaktigurukul-landing.png", label: "Landing" },
+      { src: "/assets/project-bhaktigurukul-welcome.png", label: "Teachings" },
+      { src: "/assets/project-bhaktigurukul-courses.png", label: "Courses" },
+      { src: "/assets/project-bhaktigurukul-events.png", label: "Events" },
+      { src: "/assets/project-bhaktigurukul-admin-login.png", label: "Admin Login" },
+      { src: "/assets/project-bhaktigurukul-admin-dashboard.png", label: "Admin Dashboard" },
+      { src: "/assets/project-bhaktigurukul-admin-blogs.png", label: "Blog CMS" },
+      { src: "/assets/project-bhaktigurukul-admin-courses.png", label: "Course CMS" },
+    ],
+    description:
+      "Full-featured Vedic learning portal and role-gated Admin CMS with courses, teachings, events, a custom rich-text blog, and cookie-authenticated session management.",
+    highlights: [
+      "Multi-stage Super Admin auth (Mobile + PIN, Email OTP, 401 refresh)",
+      "Custom rich-text blog editor, media library & course/event CMS",
+      "Route-level lazy loading & hover/focus prefetching",
+    ],
+    stack: [
+      "React 18",
+      "TypeScript",
+      "TanStack Query",
+      "Axios",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Zod",
+    ],
+    liveUrl: "https://sonkar8470.github.io/BhaktiGurukul/",
+    repoUrl: "https://github.com/Sonkar8470",
+  },
+];
+
+export const experiences: ExperienceItem[] = [
+  {
+    role: "Junior Full Stack Developer",
+    company: "CTL Lab",
+    location: "Airoli, Navi Mumbai",
+    duration: "Jun 2026 – Present",
+    type: "Full-Time · Full-Stack & PWA",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "NestJS",
+      "PostgreSQL (Dual DB)",
+      "Redis",
+      "PWA / TWA",
+      "Cloudflare",
+      "Hostinger",
+      "Zoom API",
+    ],
+    bullets: [
+      "Building and maintaining Nurturist — a production Next.js + NestJS Web App, PWA, and Android TWA (slated for Google Play Store listing) for doorstep blood sample collection (since 8 June 2026).",
+      "Built the Nurturist OPS Portal backed by dual PostgreSQL databases and Redis to manage sample collection bookings, dispatch coordination, and operational workflows.",
+      "Integrated Zoom-powered Dietician and Yoga sessions, and configured Cloudflare and Hostinger for production delivery.",
+    ],
+  },
+  {
+    role: "Software Developer Intern (Full Stack)",
+    company: "Trishvi Fintech Solutions Pvt. Ltd.",
+    location: "Thane",
+    duration: "Jul 2025 – Apr 2026",
+    type: "Full-Stack Engineering",
+    stack: ["React", "TypeScript", "NestJS", "Neo4j", "RBAC", "WebSockets"],
+    bullets: [
+      "Architected and shipped production HRMS and cooperative fintech modules covering onboarding, attendance, payroll, and daily collection workflows.",
+      "Implemented role-based access control (RBAC), JWT authentication, PAN/Aadhaar KYC verification flows, and scheduled background jobs.",
+      "Built real-time notification pipelines and high-density operational dashboards with React, TypeScript, and NestJS.",
+    ],
+  },
+  {
+    role: "Data Science Intern",
+    company: "Postulate Info Tech Pvt. Ltd.",
+    location: "Remote",
+    duration: "Feb 2025 – Mar 2025",
+    type: "Analytics & BI",
+    stack: ["Python", "SQL", "Data Visualization", "Analytics"],
+    bullets: [
+      "Built Python data analytics and visualization dashboards to surface operational KPIs from structured datasets.",
+      "Completed virtual industry simulations for Accenture, Tata, and Deloitte focused on data storytelling and business insights.",
+    ],
+  },
+];
+
+export const educationList: EducationItem[] = [
+  {
+    degree: "B.Sc. in Information Technology",
+    institution: "Wilson College, Chowpatty, Mumbai",
+    location: "Mumbai",
+    meta: "2025 • 9.56 CGPA",
+  },
+  {
+    degree: "12th – Commerce",
+    institution: "Seva Sadan R K Talreja College, Ulhasnagar",
+    location: "Ulhasnagar",
+    meta: "Higher Secondary",
+  },
+];
+
+export const certifications: CertificationItem[] = [
+  {
+    title: "Legacy Responsive Web Design V8",
+    issuer: "freeCodeCamp",
+    year: "2025",
+  },
+  {
+    title: "Legacy JavaScript Algorithms and Data Structures V8",
+    issuer: "freeCodeCamp",
+    year: "2025",
+  },
 ];

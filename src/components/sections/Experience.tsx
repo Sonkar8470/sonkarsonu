@@ -1,72 +1,98 @@
 import { motion } from "framer-motion";
-import { Briefcase, MapPin, Calendar } from "lucide-react";
+import { Briefcase, Calendar, MapPin } from "lucide-react";
 import { experiences } from "@/lib/data";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { SectionHeading } from "./SectionHeading";
 
-export const Experience = () => (
-  <section id="experience" className="section-padding relative">
-    <div className="container max-w-6xl">
-      <SectionHeading
-        eyebrow="03 / Experience"
-        title="Work Experience"
-        description="A timeline of building production systems."
-      />
+export function Experience() {
+  return (
+    <section
+      id="experience"
+      className="py-24 md:py-28 border-t border-white/[0.06]"
+    >
+      <div className="container max-w-6xl">
+        <SectionHeading
+          eyebrow="Experience"
+          title="Where I've shipped production code"
+          description="Hands-on engineering across full-stack fintech systems, HRMS automation, and data analytics."
+        />
 
-      <div className="relative">
-        {/* Vertical line */}
-        <div className="absolute left-4 md:left-6 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-secondary to-transparent" />
-
-        <div className="space-y-12">
-          {experiences.map((exp, i) => (
+        <div className="relative pl-6 sm:pl-8 space-y-6 before:absolute before:left-[7px] sm:before:left-[9px] before:top-3 before:bottom-3 before:w-px before:bg-gradient-to-b before:from-cyan-400/60 before:via-indigo-500/40 before:to-transparent">
+          {experiences.map((exp, idx) => (
             <motion.div
-              key={i}
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="relative pl-14 md:pl-20"
+              key={`${exp.company}-${exp.duration}`}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{
+                duration: 0.45,
+                delay: idx * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="relative"
             >
-              {/* Dot */}
-              <div className="absolute left-0 md:left-2 top-2 w-9 h-9 rounded-full bg-gradient-primary flex items-center justify-center shadow-glow">
-                <Briefcase className="w-4 h-4 text-primary-foreground" />
-              </div>
+              {/* Glowing Timeline Node */}
+              <span
+                aria-hidden="true"
+                className="absolute -left-6 sm:-left-8 top-7 flex h-4 w-4 items-center justify-center rounded-full bg-[#07090F] border border-cyan-400/60 shadow-[0_0_16px_rgba(6,182,212,0.7)]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+              </span>
 
-              <div className="glass-card p-6 md:p-8 hover:border-primary/30 transition-colors">
-                <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <SpotlightCard className="p-6 sm:p-7">
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 pb-4 border-b border-white/[0.07]">
                   <div>
-                    <h3 className="text-xl md:text-2xl font-semibold">{exp.role}</h3>
-                    <p className="text-primary-glow font-medium mt-1">{exp.company}</p>
+                    <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-cyan-400 mb-1.5">
+                      <Briefcase className="h-3.5 w-3.5" />
+                      {exp.type}
+                    </div>
+                    <h3 className="text-lg sm:text-xl font-bold text-slate-50">
+                      {exp.role}
+                    </h3>
+                    <p className="text-sm font-medium text-slate-300 mt-0.5">
+                      {exp.company}
+                    </p>
                   </div>
-                  <div className="flex flex-col sm:items-end gap-1 text-sm text-muted-foreground">
-                    <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" />{exp.duration}</span>
-                    <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" />{exp.location}</span>
+
+                  <div className="flex flex-wrap md:flex-col md:items-end gap-2 text-xs text-slate-400 font-mono">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-slate-200">
+                      <Calendar className="h-3.5 w-3.5 text-cyan-400" />
+                      {exp.duration}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="h-3.5 w-3.5 text-indigo-400" />
+                      {exp.location}
+                    </span>
                   </div>
                 </div>
 
-                <ul className="space-y-2 mb-5 text-foreground/80">
-                  {exp.bullets.map((b, bi) => (
-                    <li key={bi} className="flex gap-3">
-                      <span className="text-primary mt-2 w-1 h-1 rounded-full bg-primary shrink-0" />
-                      <span className="text-sm md:text-base">{b}</span>
+                <ul className="mt-4 space-y-2.5">
+                  {exp.bullets.map((bullet) => (
+                    <li
+                      key={bullet}
+                      className="flex items-start gap-2.5 text-sm text-slate-300 leading-relaxed"
+                    >
+                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-cyan-400/80 shrink-0" />
+                      <span>{bullet}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="mt-5 pt-4 border-t border-white/[0.06] flex flex-wrap gap-1.5">
                   {exp.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono text-xs px-2.5 py-1 rounded-md bg-primary/10 text-primary-glow border border-primary/20"
+                      className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-slate-300"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-              </div>
+              </SpotlightCard>
             </motion.div>
           ))}
         </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+}

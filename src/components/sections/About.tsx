@@ -1,74 +1,98 @@
 import { motion } from "framer-motion";
-import { MapPin, Sparkles } from "lucide-react";
-import { aboutText, stats, personalInfo } from "@/lib/data";
+import { GraduationCap, MapPin, Terminal } from "lucide-react";
+import { bioHighlights, personalInfo } from "@/lib/data";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { SectionHeading } from "./SectionHeading";
-import ProfileCard from "@/components/ui/ProfileCard";
 
-export const About = () => (
-  <section id="about" className="section-padding relative">
-    <div className="container max-w-6xl">
-      <SectionHeading eyebrow="01 / About" title="About Me" />
+export function About() {
+  return (
+    <section id="about" className="pt-24 pb-10 md:pt-28 md:pb-12">
+      <div className="container max-w-6xl">
+        <SectionHeading
+          eyebrow="About & Core Stack"
+          title="Engineering reliable systems with clean architecture"
+          description="Focused on full-stack TypeScript products, graph & relational data modeling, and scalable backend workflows."
+        />
 
-      <div className="grid lg:grid-cols-5 gap-12 items-start">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="lg:col-span-3 space-y-5"
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-4"
         >
-          {aboutText.map((para, i) => (
-            <p key={i} className="text-foreground/80 text-lg leading-relaxed">
-              {para}
-            </p>
-          ))}
-
-          <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mt-4">
-            <MapPin className="w-4 h-4 text-primary" />
-            <span className="text-sm">{personalInfo.location}</span>
-          </div>
-
-          <div className="grid sm:grid-cols-3 gap-4 pt-6">
-            {stats.map((stat) => (
-              <motion.div
-                key={stat.label}
-                whileHover={{ y: -4 }}
-                className="glass-card p-5 group"
-              >
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="text-3xl font-bold text-gradient">{stat.value}</div>
-                    <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
-                  </div>
-                  <Sparkles className="w-5 h-5 text-primary/50 group-hover:text-primary transition-colors" />
+          {/* Main Bio Card */}
+          <SpotlightCard className="lg:col-span-8 p-6 sm:p-8">
+            <div className="flex flex-col justify-between h-full gap-6">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1">
+                  <Terminal className="h-3.5 w-3.5 text-cyan-400" />
+                  <span className="font-mono text-xs text-slate-300">
+                    profile.summary
+                  </span>
                 </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.2 }}
-          className="lg:col-span-2 flex justify-center"
-        >
-          <ProfileCard
-            name={personalInfo.name}
-            title={personalInfo.title}
-            handle="sonkarsonu"
-            status="Available"
-            contactText="Get In Touch"
-            behindGlowEnabled
-            innerGradient="linear-gradient(145deg,#60496e8c 0%,#71C4FF44 100%)"
-            onContactClick={() => {
-              const el = document.getElementById("contact");
-              el?.scrollIntoView({ behavior: "smooth" });
-            }}
-          />
+                <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-100">
+                  Junior Full Stack Developer crafting HealthTech, Fintech &amp; HRMS platforms.
+                </h3>
+
+                <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
+                  Currently working at CTL Lab in Airoli, Navi Mumbai, building
+                  Nurturist — a patient-facing TWA &amp; PWA for doorstep blood
+                  sample collection, Zoom-powered Dietician &amp; Yoga sessions,
+                  and its internal OPS portal. Previously shipped production HRMS
+                  automation, cooperative fintech hubs, and retail POS systems
+                  with React, TypeScript, Node.js, and NestJS.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 border-t border-white/[0.07] text-xs sm:text-sm text-slate-300">
+                <span className="inline-flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-cyan-400 shrink-0" />
+                  {personalInfo.location}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <GraduationCap className="h-4 w-4 text-indigo-400 shrink-0" />
+                  {personalInfo.educationHighlight}
+                </span>
+              </div>
+            </div>
+          </SpotlightCard>
+
+          {/* Compact Metrics Bento Card */}
+          <SpotlightCard
+            spotlightColor="rgba(99, 102, 241, 0.18)"
+            className="lg:col-span-4 p-6 sm:p-8"
+          >
+            <div className="flex flex-col justify-between h-full gap-5">
+              <div>
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-indigo-300">
+                  Snapshot
+                </span>
+                <h3 className="mt-1 text-lg font-semibold text-slate-100">
+                  Production &amp; Academic Track
+                </h3>
+              </div>
+
+              <div className="space-y-3">
+                {bioHighlights.map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3"
+                  >
+                    <span className="font-mono text-xs text-slate-400">
+                      {item.label}
+                    </span>
+                    <span className="text-sm font-semibold text-slate-100">
+                      {item.value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </SpotlightCard>
         </motion.div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+}

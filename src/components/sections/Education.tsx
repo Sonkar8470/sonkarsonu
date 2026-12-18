@@ -1,82 +1,99 @@
 import { motion } from "framer-motion";
-import { GraduationCap, Award } from "lucide-react";
-import { education, certifications } from "@/lib/data";
-import { SectionHeading } from "./SectionHeading";
+import { Award, GraduationCap } from "lucide-react";
+import { certifications, educationList } from "@/lib/data";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
-export const Education = () => (
-  <section id="education" className="section-padding relative">
-    <div className="container max-w-6xl">
-      <SectionHeading
-        eyebrow="05 / Education"
-        title="Education & Learning"
-      />
-
-      <div className="grid lg:grid-cols-2 gap-8">
+export function Education() {
+  return (
+    <section id="education" className="pb-24">
+      <div className="container max-w-6xl">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-4"
         >
-          <h3 className="flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-muted-foreground mb-5">
-            <GraduationCap className="w-4 h-4 text-primary" />
-            Academics
-          </h3>
-          <div className="space-y-4">
-            {education.map((edu, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="glass-card p-5 hover:border-primary/30 transition-colors"
-              >
-                <div className="flex justify-between items-start gap-4 mb-1">
-                  <h4 className="font-semibold text-foreground">{edu.degree}</h4>
-                  <span className="font-mono text-xs text-primary-glow shrink-0">{edu.year}</span>
-                </div>
-                <p className="text-sm text-muted-foreground mb-2">{edu.institution}</p>
-                <span className="inline-block text-xs font-medium bg-primary/10 text-primary-glow border border-primary/20 px-2.5 py-1 rounded-md">
-                  {edu.score}
-                </span>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+          {/* Education Strip */}
+          <SpotlightCard className="lg:col-span-7 p-6">
+            <div className="flex items-center gap-2.5 mb-5">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-400/20 bg-cyan-500/10 text-cyan-300">
+                <GraduationCap className="h-4 w-4" />
+              </span>
+              <div>
+                <h3 className="text-base font-semibold text-slate-100">
+                  Education
+                </h3>
+                <p className="font-mono text-[11px] text-slate-400">
+                  Academic Foundation
+                </p>
+              </div>
+            </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
-          <h3 className="flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-muted-foreground mb-5">
-            <Award className="w-4 h-4 text-secondary" />
-            Certifications
-          </h3>
-          <div className="space-y-3">
-            {certifications.map((cert, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="glass-card p-4 flex items-center gap-4 hover:border-secondary/30 transition-colors"
-              >
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-secondary/30 to-primary/30 flex items-center justify-center shrink-0">
-                  <Award className="w-5 h-5 text-primary-glow" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {educationList.map((edu) => (
+                <div
+                  key={edu.degree}
+                  className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 flex flex-col justify-between gap-3"
+                >
+                  <div>
+                    <h4 className="text-sm font-semibold text-slate-100">
+                      {edu.degree}
+                    </h4>
+                    <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                      {edu.institution}
+                    </p>
+                  </div>
+                  <span className="inline-flex w-fit rounded-md border border-cyan-400/20 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[11px] text-cyan-300">
+                    {edu.meta}
+                  </span>
                 </div>
-                <div>
-                  <h4 className="text-sm font-medium text-foreground">{cert.name}</h4>
-                  <p className="text-xs text-muted-foreground mt-0.5">{cert.issuer}</p>
+              ))}
+            </div>
+          </SpotlightCard>
+
+          {/* Certifications Strip */}
+          <SpotlightCard
+            spotlightColor="rgba(99, 102, 241, 0.18)"
+            className="lg:col-span-5 p-6"
+          >
+            <div className="flex items-center gap-2.5 mb-5">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-indigo-400/20 bg-indigo-500/10 text-indigo-300">
+                <Award className="h-4 w-4" />
+              </span>
+              <div>
+                <h3 className="text-base font-semibold text-slate-100">
+                  Certifications
+                </h3>
+                <p className="font-mono text-[11px] text-slate-400">
+                  Verified Credentials
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              {certifications.map((cert) => (
+                <div
+                  key={cert.title}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3"
+                >
+                  <div>
+                    <p className="text-sm font-medium text-slate-100">
+                      {cert.title}
+                    </p>
+                    <p className="font-mono text-[11px] text-slate-400 mt-0.5">
+                      {cert.issuer}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-md border border-indigo-400/25 bg-indigo-500/10 px-2 py-0.5 font-mono text-[11px] text-indigo-300">
+                    {cert.year}
+                  </span>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </SpotlightCard>
         </motion.div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+}

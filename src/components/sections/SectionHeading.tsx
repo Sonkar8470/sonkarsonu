@@ -1,35 +1,34 @@
 import { motion } from "framer-motion";
-import ScrollFloat from "@/components/ui/ScrollFloat";
 
-interface Props {
+interface SectionHeadingProps {
   eyebrow: string;
   title: string;
   description?: string;
 }
 
-export const SectionHeading = ({ eyebrow, title, description }: Props) => (
-  <motion.div
-    initial={{ opacity: 0, x: -30 }}
-    whileInView={{ opacity: 1, x: 0 }}
-    viewport={{ once: true, margin: "-100px" }}
-    transition={{ duration: 0.6 }}
-    className="mb-16 max-w-3xl"
-  >
-    <p className="font-mono text-sm text-primary mb-3 flex items-center gap-2">
-      <span className="w-8 h-px bg-gradient-to-r from-primary to-transparent" />
-      {eyebrow}
-    </p>
-    <ScrollFloat
-      containerClassName="mb-4"
-      textClassName="text-4xl md:text-5xl font-bold tracking-tight text-gradient"
-      animationDuration={0.6}
-      ease="back.out(1.5)"
-      scrollStart="center bottom+=40%"
-      scrollEnd="bottom bottom-=30%"
-      stagger={0.02}
+export function SectionHeading({ eyebrow, title, description }: SectionHeadingProps) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="max-w-2xl mb-12 md:mb-14"
     >
-      {title}
-    </ScrollFloat>
-    {description && <p className="text-muted-foreground text-lg">{description}</p>}
-  </motion.div>
-);
+      <div className="inline-flex items-center gap-2 mb-3">
+        <span className="h-px w-6 bg-gradient-to-r from-cyan-400 to-indigo-500" />
+        <span className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-400">
+          {eyebrow}
+        </span>
+      </div>
+      <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-slate-50">
+        {title}
+      </h2>
+      {description && (
+        <p className="mt-3 text-base text-slate-400 leading-relaxed">
+          {description}
+        </p>
+      )}
+    </motion.div>
+  );
+}
