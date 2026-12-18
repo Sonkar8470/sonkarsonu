@@ -1,3 +1,6 @@
+const asset = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
 export interface NavLinkItem {
   label: string;
   href: string;
@@ -162,7 +165,7 @@ export const projects: ProjectItem[] = [
     subtitle: "TWA & PWA Diagnostics & Wellness App",
     category: "HealthTech · TWA / PWA",
     featured: true,
-    image: "/assets/project-nurturist.png",
+    image: asset("/assets/project-nurturist.png"),
     iconName: "activity",
     description:
       "Web application, Progressive Web App (PWA), and Android Trusted Web Activity (TWA) enabling patients to book doorstep blood sample collection and join Dietician & Yoga sessions via Zoom.",
@@ -191,7 +194,7 @@ export const projects: ProjectItem[] = [
     subtitle: "Operations & Dispatch Hub",
     category: "Operations SaaS",
     featured: true,
-    image: "/assets/project-ops-portal.png",
+    image: asset("/assets/project-ops-portal.png"),
     iconName: "ops",
     description:
       "Dedicated internal operations portal built to manage doorstep blood sample collection requests, booking lifecycles, and patient wellness session coordination.",
@@ -218,15 +221,15 @@ export const projects: ProjectItem[] = [
     subtitle: "Retail POS & Store Management Suite",
     category: "Retail & Commerce",
     featured: true,
-    image: "/assets/project-pos-landing.png",
+    image: asset("/assets/project-pos-landing.png"),
     gallery: [
-      { src: "/assets/project-pos-landing.png", label: "Landing" },
-      { src: "/assets/project-pos.png", label: "Dashboard" },
-      { src: "/assets/project-pos-billing.png", label: "POS Billing" },
-      { src: "/assets/project-pos-inventory.png", label: "Inventory" },
-      { src: "/assets/project-pos-reports.png", label: "Reports" },
-      { src: "/assets/project-pos-analytics.png", label: "Analytics" },
-      { src: "/assets/project-pos-features.png", label: "Features" },
+      { src: asset("/assets/project-pos-landing.png"), label: "Landing" },
+      { src: asset("/assets/project-pos.png"), label: "Dashboard" },
+      { src: asset("/assets/project-pos-billing.png"), label: "POS Billing" },
+      { src: asset("/assets/project-pos-inventory.png"), label: "Inventory" },
+      { src: asset("/assets/project-pos-reports.png"), label: "Reports" },
+      { src: asset("/assets/project-pos-analytics.png"), label: "Analytics" },
+      { src: asset("/assets/project-pos-features.png"), label: "Features" },
     ],
     description:
       "Multi-module POS and retail operations suite for fresh-produce stores, unifying counter billing, perishable spoilage tracking, supplier ledgers, daily cash reconciliation, and financial analytics.",
@@ -252,7 +255,7 @@ export const projects: ProjectItem[] = [
     subtitle: "Collection Platform",
     category: "Fintech Systems",
     featured: true,
-    image: "/assets/project-fintech.png",
+    image: asset("/assets/project-fintech.png"),
     description:
       "Role-based fintech app for cooperative societies featuring agent collection dashboards, multi-step onboarding, PAN/Aadhaar verification, and daily transaction management.",
     highlights: [
@@ -268,7 +271,7 @@ export const projects: ProjectItem[] = [
     title: "HRMS",
     subtitle: "HR Management System",
     category: "Enterprise SaaS",
-    image: "/assets/project-fintech.png",
+    image: asset("/assets/project-fintech.png"),
     description:
       "Full employee lifecycle platform with attendance, payroll, leave/WFH workflows, scheduled accrual jobs, and real-time approval notifications.",
     highlights: [
@@ -284,16 +287,16 @@ export const projects: ProjectItem[] = [
     title: "BhaktiGurukul",
     subtitle: "Spiritual Learning Platform & Admin CMS",
     category: "EdTech & CMS",
-    image: "/assets/project-bhaktigurukul-landing.png",
+    image: asset("/assets/project-bhaktigurukul-landing.png"),
     gallery: [
-      { src: "/assets/project-bhaktigurukul-landing.png", label: "Landing" },
-      { src: "/assets/project-bhaktigurukul-welcome.png", label: "Teachings" },
-      { src: "/assets/project-bhaktigurukul-courses.png", label: "Courses" },
-      { src: "/assets/project-bhaktigurukul-events.png", label: "Events" },
-      { src: "/assets/project-bhaktigurukul-admin-login.png", label: "Admin Login" },
-      { src: "/assets/project-bhaktigurukul-admin-dashboard.png", label: "Admin Dashboard" },
-      { src: "/assets/project-bhaktigurukul-admin-blogs.png", label: "Blog CMS" },
-      { src: "/assets/project-bhaktigurukul-admin-courses.png", label: "Course CMS" },
+      { src: asset("/assets/project-bhaktigurukul-landing.png"), label: "Landing" },
+      { src: asset("/assets/project-bhaktigurukul-welcome.png"), label: "Teachings" },
+      { src: asset("/assets/project-bhaktigurukul-courses.png"), label: "Courses" },
+      { src: asset("/assets/project-bhaktigurukul-events.png"), label: "Events" },
+      { src: asset("/assets/project-bhaktigurukul-admin-login.png"), label: "Admin Login" },
+      { src: asset("/assets/project-bhaktigurukul-admin-dashboard.png"), label: "Admin Dashboard" },
+      { src: asset("/assets/project-bhaktigurukul-admin-blogs.png"), label: "Blog CMS" },
+      { src: asset("/assets/project-bhaktigurukul-admin-courses.png"), label: "Course CMS" },
     ],
     description:
       "Full-featured Vedic learning portal and role-gated Admin CMS with courses, teachings, events, a custom rich-text blog, and cookie-authenticated session management.",
