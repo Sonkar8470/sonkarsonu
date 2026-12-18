@@ -247,6 +247,7 @@ export const projects: ProjectItem[] = [
       "React Router",
       "Zod",
     ],
+    liveUrl: "https://sonkar8470.github.io/freshmart-pos/",
     repoUrl: "https://github.com/Sonkar8470",
   },
   {
