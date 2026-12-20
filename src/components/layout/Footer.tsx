@@ -52,6 +52,14 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href={`${import.meta.env.BASE_URL}privacy.html`}
+                  className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors duration-200"
+                >
+                  Privacy
+                </a>
+              </li>
             </ul>
           </nav>
 
