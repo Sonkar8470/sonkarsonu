@@ -1,208 +1,111 @@
-import { motion } from "framer-motion";
-import { ArrowRight, Download, Github, Linkedin, Mail, Terminal } from "lucide-react";
-import { getEmailAddress, heroStats, personalInfo } from "@/lib/data";
+import { useEffect, useState } from "react";
+import { personalInfo } from "@/lib/data";
+
+function useIstClock() {
+  const [time, setTime] = useState("--:--:--");
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    const tick = () => setTime(fmt.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  return time;
+}
+
+const lines = [
+  <>I build software</>,
+  <>
+    businesses <span className="text-[var(--accent)]">actually</span>
+  </>,
+  <>run on.</>,
+];
+
+const stats = [
+  { value: "3", label: "systems live in production" },
+  { value: "6", label: "products built end to end" },
+  { value: "1+ yr", label: "shipping production code" },
+  { value: "9.58", label: "CGPA, B.Sc. IT" },
+];
 
 export function Hero() {
-  const emailAddress = getEmailAddress();
+  const time = useIstClock();
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-[88vh] flex items-center pt-28 pb-[72px] md:pb-[112px] overflow-hidden border-b border-[var(--border)]"
-    >
-      {/* Subtle radial gradients (8% accent, 8% accent-2) + <4% grid */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 ds-hero-bg"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 subtle-grid"
-      />
+    <section id="top" className="relative">
+      <div className="wrap relative pb-14 pt-14 sm:pt-20 lg:pt-28">
+        <p className="anim-fade eyebrow mb-7 flex items-center gap-2.5" style={{ animationDelay: "0.1s" }}>
+          <span className="anim-ping inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+          {personalInfo.availability}
+        </p>
 
-      <div className="ds-container relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Column: Copy & CTAs */}
-          <div className="lg:col-span-7">
-            {/* Status Pill */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-1)] px-3.5 py-1.5 mb-6"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--success)]" />
+        <h1 className="display max-w-[1180px] text-[clamp(52px,9.4vw,148px)] font-extrabold leading-[0.92] tracking-[-0.045em]">
+          {lines.map((line, i) => (
+            <span key={i} className="block overflow-hidden pb-1.5">
+              <span className="anim-rise block" style={{ animationDelay: `${0.15 + i * 0.13}s` }}>
+                {line}
               </span>
-              <span className="font-mono text-xs font-medium text-[var(--text-secondary)]">
-                {personalInfo.availability}
-              </span>
-            </motion.div>
+            </span>
+          ))}
+        </h1>
 
-            {/* Fluid H1 with one gradient-highlighted word */}
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.06, ease: "easeOut" }}
-              className="text-[var(--text-primary)]"
-            >
-              Full Stack Developer building HealthTech, Fintech &amp; HRMS{" "}
-              <span className="text-gradient-accent">products</span>.
-            </motion.h1>
+        {/* Rotating badge */}
+        <a
+          href="#contact"
+          aria-label="Get in touch"
+          className="absolute right-5 top-16 hidden h-[clamp(110px,13vw,170px)] w-[clamp(110px,13vw,170px)] sm:right-8 sm:block lg:right-12 lg:top-28"
+        >
+          <svg viewBox="0 0 200 200" className="anim-spin h-full w-full" aria-hidden="true">
+            <defs>
+              <path id="badge-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+            </defs>
+            <text className="font-mono" fontSize="15" letterSpacing="4" fill="var(--text-secondary)">
+              <textPath href="#badge-circle">FULL STACK · MUMBAI · SHIPPING SINCE 2025 · </textPath>
+            </text>
+          </svg>
+          <span className="absolute inset-0 m-auto flex h-[34%] w-[34%] items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-ink)] transition-transform duration-300 hover:scale-110">
+            <svg viewBox="0 0 24 24" className="h-1/2 w-1/2" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </span>
+        </a>
 
-            {/* Subheadline */}
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.12, ease: "easeOut" }}
-              className="mt-6 max-w-2xl text-base sm:text-[18px] text-[var(--text-secondary)] leading-[1.65]"
-            >
-              {personalInfo.subheadline}
-            </motion.p>
-
-            {/* CTAs & Socials */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.18, ease: "easeOut" }}
-              className="mt-8 flex flex-wrap items-center gap-3"
-            >
-              <a href="#projects" className="ds-btn-primary group">
-                View Projects
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </a>
-
-              <a href="#contact" className="ds-btn-secondary">
-                Contact Me
-              </a>
-
-              <a
-                href={personalInfo.resumeUrl}
-                download="Sonu-Sonkar-Resume.pdf"
-                className="ds-btn-secondary"
-              >
-                <Download className="h-4 w-4" />
-                Download Résumé
-              </a>
-
-              <div className="flex items-center gap-2 sm:ml-1">
-                <a
-                  href={personalInfo.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Sonu Sonkar on LinkedIn"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-1)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-200"
-                >
-                  <Linkedin className="h-4 w-4" />
-                </a>
-                <a
-                  href={personalInfo.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Sonu Sonkar on GitHub"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-1)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-200"
-                >
-                  <Github className="h-4 w-4" />
-                </a>
-                <a
-                  href={`mailto:${emailAddress}`}
-                  aria-label="Email Sonu Sonkar"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-1)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-200"
-                >
-                  <Mail className="h-4 w-4" />
-                </a>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Right Column: Profile + Terminal Stack Card & Stat Chips */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.24, ease: "easeOut" }}
-            className="lg:col-span-5"
-          >
-            <div className="ds-card p-5 sm:p-6">
-              {/* Top Profile + Window Chrome */}
-              <div className="flex items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
-                <div className="flex items-center gap-3.5">
-                  <div className="relative h-14 w-14 shrink-0 rounded-2xl p-[1px] border border-[var(--border)] bg-[var(--surface-2)]">
-                    <img
-                      src={personalInfo.profileImage}
-                      alt="Sonu Sonkar profile portrait"
-                      width={56}
-                      height={56}
-                      {...({ fetchpriority: "high" } as React.ImgHTMLAttributes<HTMLImageElement>)}
-                      className="h-full w-full rounded-[15px] object-cover bg-[var(--bg)]"
-                    />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-[var(--text-primary)]">
-                      {personalInfo.name}
-                    </p>
-                    <p className="font-mono text-xs text-[var(--text-muted)]">
-                      CTL Lab · Navi Mumbai
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-1.5" aria-hidden="true">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-hover)]" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-hover)]" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-hover)]" />
-                </div>
-              </div>
-
-              {/* Terminal Code Snippet */}
-              <div className="mt-4 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-4 font-mono text-xs leading-relaxed">
-                <div className="flex items-center gap-2 text-[var(--text-muted)] mb-2.5 pb-2 border-b border-[var(--border)]">
-                  <Terminal className="h-3.5 w-3.5" />
-                  <span>sonu.stack.ts</span>
-                </div>
-                <pre className="overflow-x-auto text-[var(--text-secondary)]">
-                  <code>
-                    <span className="text-[var(--text-muted)]">export const</span>{" "}
-                    <span className="text-[var(--accent)]">engineer</span> = {"{\n"}
-                    {"  "}role:{" "}
-                    <span className="text-[var(--text-primary)]">&quot;Full Stack Developer&quot;</span>,{"\n"}
-                    {"  "}frontend: [
-                    <span className="text-[var(--text-primary)]">&quot;React&quot;</span>,{" "}
-                    <span className="text-[var(--text-primary)]">&quot;Next.js&quot;</span>,{" "}
-                    <span className="text-[var(--text-primary)]">&quot;TS&quot;</span>],{"\n"}
-                    {"  "}backend: [
-                    <span className="text-[var(--text-primary)]">&quot;NestJS&quot;</span>,{" "}
-                    <span className="text-[var(--text-primary)]">&quot;Node.js&quot;</span>],{"\n"}
-                    {"  "}data: [
-                    <span className="text-[var(--text-primary)]">&quot;PostgreSQL&quot;</span>,{" "}
-                    <span className="text-[var(--text-primary)]">&quot;Neo4j&quot;</span>,{" "}
-                    <span className="text-[var(--text-primary)]">&quot;Redis&quot;</span>],{"\n"}
-                    {"  "}domains: [
-                    <span className="text-[var(--text-secondary)]">&quot;HealthTech&quot;</span>,{" "}
-                    <span className="text-[var(--text-secondary)]">&quot;Fintech&quot;</span>,{" "}
-                    <span className="text-[var(--text-secondary)]">&quot;HRMS&quot;</span>]{"\n"}
-                    {"}"};
-                  </code>
-                </pre>
-              </div>
-
-              {/* 3 Stat Chips */}
-              <div className="mt-4 flex flex-wrap gap-2">
-                {heroStats.map((stat, idx) => (
-                  <span
-                    key={stat}
-                    className={
-                      idx === 2
-                        ? "ds-pill border-[var(--border)] text-[var(--highlight)]"
-                        : "ds-pill"
-                    }
-                  >
-                    {stat}
-                  </span>
-                ))}
-              </div>
+        <div className="anim-fade mt-14 flex flex-wrap items-end justify-between gap-8" style={{ animationDelay: "0.6s" }}>
+          <p className="max-w-[540px] text-[clamp(17px,1.5vw,20px)] leading-relaxed text-[var(--text-secondary)]">
+            I'm <span className="text-[var(--text-primary)]">{personalInfo.name}</span>, a full stack developer.{" "}
+            {personalInfo.subheadline}
+          </p>
+          <div className="font-mono text-sm leading-relaxed text-[var(--text-secondary)] sm:text-right">
+            <div>{personalInfo.location}</div>
+            <div className="text-[22px] text-[var(--text-primary)] tabular-nums">
+              <time aria-label={`Local time ${time} IST`}>{time}</time>{" "}
+              <span className="text-sm text-[var(--text-secondary)]">IST</span>
             </div>
-          </motion.div>
+          </div>
         </div>
+      </div>
+
+      <div className="wrap">
+        <dl className="grid grid-cols-2 border-y border-[var(--border)] lg:grid-cols-4">
+          {stats.map((s, i) => (
+            <div
+              key={s.label}
+              className={`py-7 ${i % 2 === 1 ? "border-l border-[var(--border)] pl-6" : "pr-6"} ${
+                i >= 2 ? "border-t border-[var(--border)] lg:border-t-0" : ""
+              } ${i === 2 ? "lg:border-l lg:pl-6" : ""}`}
+            >
+              <dt className="sr-only">{s.label}</dt>
+              <dd className="display text-[clamp(40px,4.5vw,56px)] font-bold leading-none tracking-[-0.03em]">{s.value}</dd>
+              <dd className="mt-2 text-[15px] text-[var(--text-secondary)]">{s.label}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

@@ -1,521 +1,292 @@
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import {
-  Activity,
-  BookOpen,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  ClipboardList,
-  Expand,
-  Github,
-  Globe,
-  TrendingUp,
-  X,
-} from "lucide-react";
-import { projects, type ProjectGalleryItem, type ProjectItem } from "@/lib/data";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { SectionHeading } from "./SectionHeading";
-import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Github } from "lucide-react";
+import { practiceProjects, projects } from "@/lib/data";
+import { Reveal } from "@/components/Reveal";
 
-const CORE_TECH = new Set([
-  "React",
-  "Next.js",
-  "TypeScript",
-  "NestJS",
-  "PostgreSQL",
-  "Neo4j",
-]);
+const pad = (n: number) => String(n).padStart(2, "0");
 
-const fallbackVisualConfig: Record<
-  NonNullable<ProjectItem["iconName"]>,
-  { icon: React.ElementType; label: string }
-> = {
-  activity: { icon: Activity, label: "PWA · Android TWA · Zoom Wellness" },
-  ops: { icon: ClipboardList, label: "Operations & Dispatch Control" },
-  book: { icon: BookOpen, label: "Modular Vedic Learning UI" },
+const sections = [
+  { id: "fullstack", label: "Full Stack", intro: "Products built from database to interface." },
+  { id: "frontend", label: "Frontend", intro: "Interfaces, dashboards and admin panels." },
+  { id: "automation", label: "Automation", intro: "AI workflows that take over repetitive work." },
+  { id: "practice", label: "Practice", intro: "Smaller projects I made while learning." },
+] as const;
+
+type SectionId = (typeof sections)[number]["id"];
+
+const projectsIn = (id: SectionId) => projects.filter((p) => p.group === id);
+const countIn = (id: SectionId) => (id === "practice" ? practiceProjects.length : projectsIn(id).length);
+
+/** Arrow, Home and End key support for a row or column of tabs. */
+const nextTab = (key: string, i: number, count: number) => {
+  if (key === "ArrowDown" || key === "ArrowRight") return (i + 1) % count;
+  if (key === "ArrowUp" || key === "ArrowLeft") return (i - 1 + count) % count;
+  if (key === "Home") return 0;
+  if (key === "End") return count - 1;
+  return null;
 };
 
-interface LightboxState {
-  title: string;
-  items: ProjectGalleryItem[];
-  index: number;
-}
-
-function ProjectMedia({
-  project,
-  featured,
-  onOpenLightbox,
-}: {
-  project: ProjectItem;
-  featured?: boolean;
-  onOpenLightbox: (
-    items: ProjectGalleryItem[],
-    index: number,
-    title: string,
-    triggerEl: HTMLElement | null
-  ) => void;
-}) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-
-  const gallery: ProjectGalleryItem[] | null =
-    project.gallery && project.gallery.length > 0
-      ? project.gallery
-      : project.image
-        ? [
-            {
-              src: project.image,
-              label: project.title,
-              width: project.imageWidth ?? 1440,
-              height: project.imageHeight ?? 900,
-            },
-          ]
-        : null;
-
-  const visual = fallbackVisualConfig[project.iconName ?? "book"];
-  const FallbackIcon = visual.icon;
-
-  if (!gallery) {
-    return (
-      <div className="p-4 pb-0">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center">
-          <div className="flex flex-col items-center gap-3 text-center px-6">
-            <div className="flex h-12 w-12 items-center justify-center rounded-[12px] border border-[var(--border)] bg-[var(--surface-1)] text-[var(--text-secondary)]">
-              <FallbackIcon className="h-6 w-6" />
-            </div>
-            <span className="font-mono text-xs text-[var(--text-muted)]">
-              {visual.label}
-            </span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  const hasMultiple = gallery.length > 1;
-  const activeItem = gallery[activeIndex];
-
-  const prev = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setActiveIndex((i) => (i - 1 + gallery.length) % gallery.length);
-  };
-
-  const next = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setActiveIndex((i) => (i + 1) % gallery.length);
-  };
-
-  return (
-    <div className="p-4 pb-0">
-      <div className="relative overflow-hidden rounded-[16px] border border-[var(--border)] bg-[var(--bg)]">
-        <button
-          ref={triggerRef}
-          type="button"
-          onClick={() =>
-            onOpenLightbox(gallery, activeIndex, project.title, triggerRef.current)
-          }
-          aria-label={`Open ${project.title} screenshot gallery (${activeItem.label})`}
-          className={cn(
-            "relative block w-full overflow-hidden cursor-zoom-in text-left",
-            featured ? "aspect-[16/10] lg:aspect-[21/9]" : "aspect-[16/10]"
-          )}
-        >
-          <img
-            key={activeItem.src}
-            src={activeItem.src}
-            alt={`${project.title} — ${activeItem.label} interface screenshot`}
-            width={activeItem.width}
-            height={activeItem.height}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.015]"
-          />
-        </button>
-
-        {/* Category + Live Badges */}
-        <div className="pointer-events-none absolute top-3 left-3 z-10 flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-[var(--border)] bg-[var(--surface-1)]/90 backdrop-blur-md px-3 py-1 font-mono text-xs text-[var(--text-primary)]">
-            {project.category}
-          </span>
-          {project.isLive && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-1)]/90 backdrop-blur-md px-2.5 py-1 font-mono text-xs font-medium text-[var(--success)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" />
-              Live
-            </span>
-          )}
-        </div>
-
-        {/* Expand Hint */}
-        <div className="pointer-events-none absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-1)]/90 backdrop-blur-md px-2.5 py-1 font-mono text-xs text-[var(--text-primary)]">
-            <Expand className="h-3 w-3" />
-            Inspect
-          </span>
-        </div>
-
-        {/* Carousel Prev / Next */}
-        {hasMultiple && (
-          <>
-            <button
-              type="button"
-              onClick={prev}
-              aria-label={`Previous ${project.title} screenshot`}
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-1)]/90 text-[var(--text-primary)] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:border-[var(--accent)] transition-all duration-200"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label={`Next ${project.title} screenshot`}
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-1)]/90 text-[var(--text-primary)] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:border-[var(--accent)] transition-all duration-200"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-            <div className="pointer-events-none absolute bottom-3 right-3 z-10">
-              <span className="rounded-full border border-[var(--border)] bg-[var(--surface-1)]/90 backdrop-blur-md px-2.5 py-0.5 font-mono text-xs text-[var(--text-primary)]">
-                {activeIndex + 1} / {gallery.length} · {activeItem.label}
-              </span>
-            </div>
-          </>
-        )}
-      </div>
-
-      {/* Interactive View Switcher Strip */}
-      {hasMultiple && (
-        <div
-          role="tablist"
-          aria-label={`${project.title} screens`}
-          className="flex items-center gap-1.5 overflow-x-auto pt-3"
-        >
-          {gallery.map((item, idx) => (
-            <button
-              key={item.src}
-              type="button"
-              role="tab"
-              aria-selected={idx === activeIndex}
-              onClick={() => setActiveIndex(idx)}
-              className={cn(
-                "shrink-0 rounded-full px-3 py-1 font-mono text-xs transition-colors duration-200 border",
-                idx === activeIndex
-                  ? "border-[var(--accent)] bg-[var(--accent-tint)] text-[var(--accent)]"
-                  : "border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              )}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
 export function Projects() {
-  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const lastTriggerRef = useRef<HTMLElement | null>(null);
-
+  const [section, setSection] = useState<SectionId>("fullstack");
+  // Demo videos autoplay (muted) unless the visitor prefers reduced motion.
+  const [autoPlayVideo, setAutoPlayVideo] = useState(false);
   useEffect(() => {
-    if (!lightbox) return;
-    closeButtonRef.current?.focus();
+    setAutoPlayVideo(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+  const [sel, setSel] = useState(0);
+  const sectionRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setLightbox(null);
-      } else if (e.key === "ArrowLeft") {
-        setLightbox((prev) =>
-          prev
-            ? {
-                ...prev,
-                index: (prev.index - 1 + prev.items.length) % prev.items.length,
-              }
-            : null
-        );
-      } else if (e.key === "ArrowRight") {
-        setLightbox((prev) =>
-          prev
-            ? { ...prev, index: (prev.index + 1) % prev.items.length }
-            : null
-        );
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightbox]);
+  const list = projectsIn(section);
+  const cur = list[sel];
+  const intro = sections.find((s) => s.id === section)?.intro;
 
-  const closeLightbox = () => {
-    setLightbox(null);
-    lastTriggerRef.current?.focus();
+  const pickSection = (id: SectionId) => {
+    setSection(id);
+    setSel(0);
+  };
+
+  const onSectionKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const next = nextTab(e.key, i, sections.length);
+    if (next === null) return;
+    e.preventDefault();
+    pickSection(sections[next].id);
+    sectionRefs.current[next]?.focus();
+  };
+
+  const onProjectKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const next = nextTab(e.key, i, list.length);
+    if (next === null) return;
+    e.preventDefault();
+    setSel(next);
+    tabRefs.current[next]?.focus();
   };
 
   return (
-    <section id="projects" className="ds-section border-t border-[var(--border)]">
-      <div className="ds-container">
-        <SectionHeading
-          eyebrow="Featured Work"
-          title="Production systems & full-stack builds"
-          description="Selected platforms across HealthTech TWA/PWA, operations dispatch, retail POS, cooperative fintech, enterprise HRMS, and EdTech CMS."
-        />
+    <section id="work" className="wrap pb-10 pt-14 sm:pt-28">
+      <Reveal className="mb-6 lg:mb-8">
+        <h2 className="display text-[clamp(44px,6vw,84px)] font-extrabold leading-none">Selected work</h2>
+      </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 auto-rows-fr">
-          {projects.map((project, index) => {
-            const isFeatured = project.featured === true;
-            const colSpan = isFeatured ? "lg:col-span-12" : "lg:col-span-6";
-
-            return (
-              <motion.article
-                key={project.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{
-                  duration: 0.5,
-                  delay: Math.min(index * 0.06, 0.3),
-                  ease: "easeOut",
-                }}
-                className={cn("col-span-1 h-full", colSpan)}
-              >
-                <SpotlightCard
-                  featured={isFeatured}
-                  enableTilt
-                  className="h-full flex flex-col"
-                >
-                  <div className="flex flex-col h-full">
-                    <ProjectMedia
-                      project={project}
-                      featured={isFeatured}
-                      onOpenLightbox={(items, idx, title, triggerEl) => {
-                        lastTriggerRef.current = triggerEl;
-                        setLightbox({ items, index: idx, title });
-                      }}
-                    />
-
-                    {/* Card Body */}
-                    <div className="flex flex-1 flex-col justify-between p-6">
-                      <div>
-                        <div className="flex items-start justify-between gap-4">
-                          <div>
-                            <h3 className="text-xl font-bold text-[var(--text-primary)]">
-                              {project.title}
-                            </h3>
-                            <p className="font-mono text-xs text-[var(--text-muted)] mt-1">
-                              {project.subtitle}
-                            </p>
-                          </div>
-
-                          <div className="flex items-center gap-2 shrink-0">
-                            {project.liveUrl && (
-                              <a
-                                href={project.liveUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`Open ${project.title} live application`}
-                                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border)] bg-transparent px-3 font-mono text-xs font-medium text-[var(--accent)] hover:border-[var(--accent)] transition-colors duration-200"
-                              >
-                                <Globe className="h-3.5 w-3.5" />
-                                Live Demo
-                              </a>
-                            )}
-                            {project.repoUrl && (
-                              <a
-                                href={project.repoUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`View ${project.title} source on GitHub`}
-                                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border)] bg-transparent px-3 font-mono text-xs text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)] transition-colors duration-200"
-                              >
-                                <Github className="h-3.5 w-3.5" />
-                                GitHub
-                              </a>
-                            )}
-                          </div>
-                        </div>
-
-                        {/* Problem -> Role */}
-                        <div className="mt-4 space-y-2 text-sm leading-[1.65]">
-                          <p className="text-[var(--text-secondary)]">
-                            <span className="font-mono text-xs text-[var(--text-muted)] mr-2">
-                              Problem:
-                            </span>
-                            {project.problem}
-                          </p>
-                          <p className="text-[var(--text-secondary)]">
-                            <span className="font-mono text-xs text-[var(--text-muted)] mr-2">
-                              My Role:
-                            </span>
-                            {project.role}
-                          </p>
-                        </div>
-
-                        {/* Key Features (3 bullets) */}
-                        <ul className="mt-4 space-y-1.5">
-                          {project.highlights.map((item) => (
-                            <li
-                              key={item}
-                              className="flex items-start gap-2 text-sm text-[var(--text-secondary)]"
-                            >
-                              <Check className="h-3.5 w-3.5 mt-1 shrink-0 text-[var(--text-muted)]" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-
-                        {/* Result / Metric */}
-                        <div className="mt-4 flex items-start gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)]">
-                          <TrendingUp className="h-3.5 w-3.5 mt-0.5 shrink-0 text-[var(--text-muted)]" />
-                          <span>
-                            <strong className="font-mono text-xs text-[var(--text-primary)] mr-1.5">
-                              Result:
-                            </strong>
-                            {project.result}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Tech Stack */}
-                      <div className="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap gap-1.5">
-                        {project.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            className={
-                              CORE_TECH.has(tech) ? "ds-pill-core" : "ds-pill"
-                            }
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </SpotlightCard>
-              </motion.article>
-            );
-          })}
-        </div>
+      {/* Section tabs */}
+      <div
+        role="tablist"
+        aria-label="Project sections"
+        className="flex rounded-full border min-[380px]:gap-1 border-[var(--border)] bg-[var(--surface-1)] p-1 sm:inline-flex"
+      >
+        {sections.map((s, i) => {
+          const active = s.id === section;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              ref={(el) => (sectionRefs.current[i] = el)}
+              role="tab"
+              id={`section-tab-${s.id}`}
+              aria-selected={active}
+              aria-controls="section-panel"
+              tabIndex={active ? 0 : -1}
+              onClick={() => pickSection(s.id)}
+              onKeyDown={(e) => onSectionKey(e, i)}
+              className={`min-h-11 flex-auto whitespace-nowrap rounded-full px-0.5 text-[13px] font-medium transition-colors min-[380px]:px-2 min-[380px]:text-[14px] sm:px-6 sm:text-[15px] ${
+                active
+                  ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {s.label} <span className="hidden font-mono text-[13px] sm:inline">{countIn(s.id)}</span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Accessible Lightbox Modal */}
-      <AnimatePresence>
-        {lightbox && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${lightbox.title} screenshot gallery`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeLightbox}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 sm:p-8"
-          >
-            <motion.div
-              initial={{ scale: 0.96, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.96, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl rounded-[20px] border border-[var(--border)] bg-[var(--surface-1)] overflow-hidden shadow-2xl"
+      <div id="section-panel" role="tabpanel" aria-labelledby={`section-tab-${section}`}>
+        <p className="mb-5 mt-4 text-[15px] text-[var(--text-secondary)] lg:mb-8">{intro}</p>
+
+        {cur ? (
+          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:items-start lg:gap-10">
+            {/* Projects in this section: compact buttons on small screens, a list on large ones */}
+            <div
+              role="tablist"
+              aria-label="Projects"
+              className="mb-5 flex flex-wrap gap-2 lg:mb-0 lg:block lg:border-t lg:border-[var(--border)]"
             >
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--border)]">
-                <div className="flex items-center gap-3">
-                  <span className="text-sm font-semibold text-[var(--text-primary)]">
-                    {lightbox.title}
-                  </span>
-                  <span className="font-mono text-xs text-[var(--accent)]">
-                    {lightbox.items[lightbox.index].label} ({lightbox.index + 1}/
-                    {lightbox.items.length})
-                  </span>
-                </div>
-                <button
-                  ref={closeButtonRef}
-                  type="button"
-                  onClick={closeLightbox}
-                  aria-label="Close screenshot preview"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="relative bg-[var(--bg)]">
-                <img
-                  src={lightbox.items[lightbox.index].src}
-                  alt={`${lightbox.title} — ${lightbox.items[lightbox.index].label}`}
-                  width={lightbox.items[lightbox.index].width}
-                  height={lightbox.items[lightbox.index].height}
-                  className="w-full max-h-[75vh] object-contain"
-                />
-
-                {lightbox.items.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLightbox((prev) =>
-                          prev
-                            ? {
-                                ...prev,
-                                index:
-                                  (prev.index - 1 + prev.items.length) %
-                                  prev.items.length,
-                              }
-                            : null
-                        )
-                      }
-                      aria-label="Previous screenshot"
-                      className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-1)]/90 text-[var(--text-primary)] hover:border-[var(--accent)]"
+              {list.map((p, i) => {
+                const active = i === sel;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    ref={(el) => (tabRefs.current[i] = el)}
+                    role="tab"
+                    id={`tab-${p.id}`}
+                    aria-selected={active}
+                    aria-controls="project-panel"
+                    tabIndex={active ? 0 : -1}
+                    onClick={() => setSel(i)}
+                    onKeyDown={(e) => onProjectKey(e, i)}
+                    className={`group flex min-h-11 items-center rounded-full border px-3.5 text-left transition-[background-color,border-color,padding] duration-300 lg:w-full lg:gap-5 lg:px-4 lg:rounded-none lg:border-0 lg:border-b lg:border-[var(--border)] lg:py-6 lg:hover:bg-[var(--surface-2)] lg:hover:pl-7 ${
+                      active ? "border-[var(--accent)] bg-[var(--surface-2)]" : "border-[var(--border-hover)]"
+                    }`}
+                  >
+                    <span className={`hidden w-7 font-mono lg:inline text-sm ${active ? "text-[var(--accent)]" : "text-[var(--text-muted)]"}`}>
+                      {pad(i + 1)}
+                    </span>
+                    <span
+                      className={`text-[14px] font-medium lg:flex-1 lg:font-[family-name:"Bricolage_Grotesque_Variable"] lg:text-[clamp(24px,2.4vw,34px)] lg:font-bold lg:leading-tight lg:tracking-[-0.02em] ${
+                        active ? "text-[var(--text-primary)]" : "text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]"
+                      }`}
                     >
-                      <ChevronLeft className="h-5 w-5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLightbox((prev) =>
-                          prev
-                            ? {
-                                ...prev,
-                                index: (prev.index + 1) % prev.items.length,
-                              }
-                            : null
-                        )
-                      }
-                      aria-label="Next screenshot"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-1)]/90 text-[var(--text-primary)] hover:border-[var(--accent)]"
+                      {p.title}
+                    </span>
+                    <span className="hidden font-mono text-[13px] text-[var(--text-secondary)] lg:inline">{p.category}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`hidden w-6 text-[22px] lg:inline text-[var(--accent)] transition-all duration-300 ${
+                        active ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"
+                      }`}
                     >
-                      <ChevronRight className="h-5 w-5" />
-                    </button>
-                  </>
+                      →
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Detail panel */}
+            <div
+              id="project-panel"
+              role="tabpanel"
+              aria-labelledby={`tab-${cur.id}`}
+              className="min-w-0 overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--surface-1)] lg:sticky lg:top-24"
+            >
+              <motion.div
+                key={cur.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+              >
+                {cur.video ? (
+                  <div className="border-b border-[var(--border)] bg-black">
+                    <video
+                      key={cur.video}
+                      src={cur.video}
+                      poster={cur.image}
+                      width={cur.imageWidth}
+                      height={cur.imageHeight}
+                      aria-label={`${cur.title} demo video, with on-screen captions`}
+                      className="block h-auto w-full"
+                      autoPlay={autoPlayVideo}
+                      muted
+                      loop
+                      playsInline
+                      controls
+                      preload="metadata"
+                    />
+                  </div>
+                ) : cur.image && (
+                  <div className="aspect-[16/9] overflow-hidden border-b border-[var(--border)] bg-[var(--surface-2)]">
+                    <img
+                      src={cur.image}
+                      alt={`${cur.title} screenshot`}
+                      width={cur.imageWidth}
+                      height={cur.imageHeight}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
+                    />
+                  </div>
                 )}
-              </div>
 
-              {lightbox.items.length > 1 && (
-                <div className="flex items-center gap-1.5 overflow-x-auto px-5 py-3 border-t border-[var(--border)] bg-[var(--surface-2)]">
-                  {lightbox.items.map((item, idx) => (
-                    <button
-                      key={item.src}
-                      type="button"
-                      onClick={() =>
-                        setLightbox((prev) =>
-                          prev ? { ...prev, index: idx } : null
-                        )
-                      }
-                      className={cn(
-                        "shrink-0 rounded-full px-3 py-1 font-mono text-xs transition-colors duration-200 border",
-                        idx === lightbox.index
-                          ? "border-[var(--accent)] bg-[var(--accent-tint)] text-[var(--accent)]"
-                          : "border-[var(--border)] bg-[var(--surface-1)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                <div className="p-6 sm:p-9">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className="font-mono text-[13px] text-[var(--text-secondary)]">
+                      {pad(sel + 1)} / {pad(list.length)} · {cur.category}
+                    </span>
+                    {cur.isLive && (
+                      <span className="inline-flex items-center gap-2 rounded-full bg-[var(--live)] px-3 py-1.5 font-mono text-[13px] text-[var(--accent-ink)]">
+                        <span className="anim-ping-live inline-block h-[7px] w-[7px] rounded-full bg-[var(--live-dot)]" aria-hidden="true" />
+                        Live
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="display mt-6 text-[clamp(34px,3.6vw,52px)] font-extrabold leading-none tracking-[-0.035em]">
+                    {cur.title}
+                  </h3>
+                  <p className="mt-2 text-[15px] text-[var(--text-secondary)]">{cur.subtitle}</p>
+
+                  <p className="mt-5 text-[17px] leading-relaxed text-[#cfcbc2]">{cur.problem}</p>
+
+                  <h4 className="eyebrow mt-7 mb-2">My role</h4>
+                  <p className="text-[16px] leading-relaxed text-[#cfcbc2]">{cur.role}</p>
+
+                  <ul className="mt-5 space-y-2">
+                    {cur.highlights.map((h) => (
+                      <li key={h} className="flex gap-3 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+                        <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <h4 className="eyebrow mt-7 mb-3">Built with</h4>
+                  <ul className="flex flex-wrap gap-2">
+                    {cur.stack.map((s) => (
+                      <li key={s} className="rounded-full border border-[var(--border-hover)] px-3.5 py-1.5 text-sm">
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {(cur.liveUrl || cur.repoUrl) && (
+                    <div className="mt-8 flex flex-wrap gap-3">
+                      {cur.liveUrl && (
+                        <a href={cur.liveUrl} target="_blank" rel="noopener noreferrer" className="pill-accent">
+                          View live <ArrowUpRight size={16} aria-hidden="true" />
+                          <span className="sr-only">(opens in a new tab)</span>
+                        </a>
                       )}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
+                      {cur.repoUrl && (
+                        <a href={cur.repoUrl} target="_blank" rel="noopener noreferrer" className="pill">
+                          <Github size={16} aria-hidden="true" /> GitHub
+                          <span className="sr-only">(opens in a new tab)</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
-              )}
-            </motion.div>
-          </motion.div>
+              </motion.div>
+            </div>
+          </div>
+        ) : (
+          <ul className="border-t border-[var(--border)]">
+            {practiceProjects.map((p) => (
+              <li
+                key={p.title}
+                className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-b border-[var(--border)] py-5"
+              >
+                <div className="min-w-0 flex-[1_1_320px]">
+                  <h3 className="text-[18px] font-semibold">{p.title}</h3>
+                  <p className="mt-1 text-[15px] leading-relaxed text-[var(--text-secondary)]">{p.description}</p>
+                </div>
+                <span className="font-mono text-[13px] text-[var(--text-secondary)] sm:w-[190px]">{p.stack}</span>
+                <div className="flex gap-5 text-[15px] sm:w-[150px] sm:justify-end">
+                  {p.liveUrl && (
+                    <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="u-link hover:text-[var(--accent)]">
+                      Live<span className="sr-only"> demo of {p.title} (opens in a new tab)</span>
+                    </a>
+                  )}
+                  <a href={p.repoUrl} target="_blank" rel="noopener noreferrer" className="u-link hover:text-[var(--accent)]">
+                    GitHub<span className="sr-only"> repository for {p.title} (opens in a new tab)</span>
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
         )}
-      </AnimatePresence>
+      </div>
     </section>
   );
 }

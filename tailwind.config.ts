@@ -23,9 +23,10 @@ export default {
       },
     extend: {
       fontFamily: {
-        sans: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
-        body: ["Inter", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        sans: ["Geist Sans", "system-ui", "sans-serif"],
+        body: ["Geist Sans", "system-ui", "sans-serif"],
+        display: ["Bricolage Grotesque Variable", "Geist Sans", "sans-serif"],
+        mono: ["Geist Mono", "ui-monospace", "monospace"],
       },
       colors: {
         obsidian: {

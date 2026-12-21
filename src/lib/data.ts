@@ -27,8 +27,11 @@ export interface ProjectGalleryItem {
   height: number;
 }
 
+export type ProjectGroup = "fullstack" | "frontend" | "automation";
+
 export interface ProjectItem {
   id: string;
+  group: ProjectGroup;
   title: string;
   subtitle: string;
   problem: string;
@@ -37,6 +40,8 @@ export interface ProjectItem {
   image?: string;
   imageWidth?: number;
   imageHeight?: number;
+  /** Optional demo video (muted, burned-in subtitles). `image` is used as its poster. */
+  video?: string;
   gallery?: ProjectGalleryItem[];
   iconName?: "book" | "activity" | "ops";
   stack: string[];
@@ -80,10 +85,10 @@ export const personalInfo = {
   name: "Sonu Sonkar",
   brand: "sonu.dev",
   initials: "SS",
-  availability: "Available for Full-Stack Roles",
+  availability: "Open to freelance & full-time work",
   h1: "Full Stack Developer building HealthTech, Fintech & HRMS products.",
   subheadline:
-    "Junior Full Stack Developer at CTL Lab (Airoli) with 1+ year of production experience building TWA/PWA apps, OPS portals, Fintech, and HRMS platforms with React, Next.js, TypeScript, Node.js, and NestJS.",
+    "I take products from database schema to deployed app with React, Next.js, NestJS and PostgreSQL. Right now that means healthcare software at Clinitech Laboratory.",
   location: "Ulhasnagar, Maharashtra, India",
   shortLocation: "Ulhasnagar, Maharashtra",
   // Split parts to deter basic static email/phone scrapers
@@ -96,7 +101,7 @@ export const personalInfo = {
   github: "https://github.com/Sonkar8470",
   linkedin: "https://linkedin.com/in/sonkarsonu",
   linkedinDisplay: "linkedin.com/in/sonkarsonu",
-  educationHighlight: "B.Sc. IT, Wilson College (9.58 CGPA) · MCA, Kurukshetra University (Jan 2027)",
+  educationHighlight: "B.Sc. IT, Wilson College (9.58 CGPA) · MCA, Kurukshetra University (2026–2028)",
   profileImage: asset("/assets/profile.webp"),
   heroBg: asset("/assets/hero-bg.webp"),
   resumeUrl: asset("/assets/Sonu-Sonkar-Resume.pdf"),
@@ -143,7 +148,7 @@ export const bioHighlights: BioStatItem[] = [
   { label: "Experience", value: "1+ Yr Production", numericTarget: 1, suffix: "+ Yr Production" },
   { label: "Live Systems", value: "3 Shipped", numericTarget: 3, suffix: " Shipped" },
   { label: "Academic", value: "9.58 CGPA", numericTarget: 9.58, decimals: 2, suffix: " CGPA" },
-  { label: "Current Role", value: "CTL Lab · Airoli" },
+  { label: "Current Role", value: "Clinitech Laboratory · Thane" },
 ];
 
 export const skillCategories: SkillCategory[] = [
@@ -217,6 +222,7 @@ export const skillCategories: SkillCategory[] = [
 export const projects: ProjectItem[] = [
   {
     id: "ctl-patient-twa",
+    group: "fullstack",
     title: "Nurturist",
     subtitle: "TWA & PWA Diagnostics & Wellness App",
     category: "HealthTech · TWA / PWA",
@@ -234,7 +240,7 @@ export const projects: ProjectItem[] = [
       "Dual PostgreSQL database architecture with Redis caching & Cloudflare edge",
       "Packaged as an Android TWA for Google Play Store alongside responsive web",
     ],
-    result: "[Placeholder: e.g., Serving X+ active patients with Y% booking completion]",
+    result: "",
     stack: [
       "Next.js",
       "TypeScript",
@@ -250,12 +256,10 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "ctl-ops-portal",
+    group: "fullstack",
     title: "Nurturist OPS Portal",
     subtitle: "Operations & Dispatch Hub",
     category: "Operations SaaS",
-    image: asset("/assets/project-ops-portal-dashboard.webp"),
-    imageWidth: 1280,
-    imageHeight: 800,
     iconName: "ops",
     problem:
       "Internal ops teams lacked a centralized console to dispatch phlebotomists, track sample lifecycles, and coordinate wellness slots.",
@@ -265,7 +269,7 @@ export const projects: ProjectItem[] = [
       "Dual PostgreSQL DB synchronization & Redis-backed queue processing",
       "Dietician & Yoga Zoom session scheduling administration",
     ],
-    result: "[Placeholder: e.g., Reduced manual dispatch coordination time by X%]",
+    result: "",
     stack: [
       "Next.js",
       "TypeScript",
@@ -279,6 +283,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "freshmart-pos",
+    group: "frontend",
     title: "FreshMart POS",
     subtitle: "Retail POS & Store Management Suite",
     category: "Retail & Commerce",
@@ -303,7 +308,7 @@ export const projects: ProjectItem[] = [
       "Perishable spoilage logging, supplier purchase ledgers & cash reconciliation",
       "Recharts revenue, expense & profit margin analytics dashboards",
     ],
-    result: "[Placeholder: e.g., Streamlined 7 store workflows into a single 60fps interface]",
+    result: "",
     stack: [
       "React",
       "TypeScript",
@@ -313,50 +318,47 @@ export const projects: ProjectItem[] = [
       "Zod",
     ],
     liveUrl: "https://sonkar8470.github.io/freshmart-pos/",
-    repoUrl: "https://github.com/Sonkar8470",
+    repoUrl: "https://github.com/Sonkar8470/freshmart-pos",
   },
   {
     id: "ccs-hub",
+    group: "fullstack",
     title: "CCS Agent & Member Hub",
     subtitle: "Cooperative Fintech Collection Platform",
     category: "Fintech Systems",
-    image: asset("/assets/project-fintech.webp"),
-    imageWidth: 1344,
-    imageHeight: 756,
     problem:
       "Cooperative credit societies needed a tamper-evident digital workflow for field agent collections and member KYC verification.",
-    role: "Full-stack developer implementing React onboarding flows, NestJS REST APIs, Neo4j graph ledgers, and granular RBAC.",
+    role: "Built the Member Hub at Trishvi Fintech: dynamic dashboards and transaction modules tuned for large datasets, React onboarding flows, NestJS APIs and Neo4j ledgers.",
     highlights: [
       "Field agent collection dashboards & daily transaction reconciliation",
       "Multi-step member onboarding with PAN & Aadhaar KYC verification",
       "Granular role-based access control (RBAC) & audit-ready ledgers",
     ],
-    result: "[Placeholder: e.g., Automated daily reconciliation for X+ member accounts]",
+    result: "",
     stack: ["React", "TypeScript", "NestJS", "Neo4j", "RBAC", "JWT"],
     repoUrl: "https://github.com/Sonkar8470",
   },
   {
     id: "hrms-platform",
+    group: "fullstack",
     title: "HRMS Platform",
     subtitle: "Enterprise HR Management System",
     category: "Enterprise SaaS",
-    image: asset("/assets/project-fintech.webp"),
-    imageWidth: 1344,
-    imageHeight: 756,
     problem:
-      "Growing teams needed automated leave accruals, attendance tracking, and real-time approval notifications without spreadsheet overhead.",
-    role: "Full-stack engineer building NestJS cron jobs, WebSocket notification gateways, Neo4j relationship models, and React dashboards.",
+      "Growing teams were running onboarding, attendance, leave/WFH and payroll on spreadsheets, with approvals lost in chat threads.",
+    role: "Built core HRMS features at Trishvi Fintech: onboarding, attendance, payroll processing and role-based approvals, plus leave-accrual cron jobs and WebSocket notifications.",
     highlights: [
       "Automated monthly leave accrual cron jobs & policy rules",
       "Attendance logs, payroll preparation & WFH approval workflows",
       "Real-time WebSocket notifications for managers and employees",
     ],
-    result: "[Placeholder: e.g., Cut monthly HR leave & payroll prep time by X%]",
+    result: "",
     stack: ["NestJS", "React", "TypeScript", "Neo4j", "WebSockets"],
     repoUrl: "https://github.com/Sonkar8470",
   },
   {
     id: "bhaktigurukul",
+    group: "frontend",
     title: "BhaktiGurukul",
     subtitle: "Spiritual Learning Platform & Admin CMS",
     category: "EdTech & CMS",
@@ -382,7 +384,7 @@ export const projects: ProjectItem[] = [
       "Custom rich-text blog editor, media library & course/event CMS",
       "Route-level code splitting & hover/focus prefetching",
     ],
-    result: "[Placeholder: e.g., Achieved X+ Lighthouse score with instant route prefetching]",
+    result: "",
     stack: [
       "React",
       "TypeScript",
@@ -393,18 +395,115 @@ export const projects: ProjectItem[] = [
       "Zod",
     ],
     liveUrl: "https://sonkar8470.github.io/BhaktiGurukul/",
-    repoUrl: "https://github.com/Sonkar8470",
+    repoUrl: "https://github.com/Sonkar8470/BhaktiGurukul",
+  },
+  {
+    id: "linkedin-autopilot",
+    group: "automation",
+    title: "LinkedIn Post Autopilot",
+    subtitle: "Researches, writes, illustrates and publishes daily posts from a Google Sheet",
+    category: "Automation · AI",
+    isLive: true,
+    video: asset("/assets/project-linkedin-autopilot.mp4"),
+    image: asset("/assets/project-linkedin-autopilot-poster.webp"),
+    imageWidth: 1440,
+    imageHeight: 684,
+    problem:
+      "Posting good technical content on LinkedIn every day takes time for research, writing and design. This automates the whole process, and every claim is still fact-checked before it goes out.",
+    role: "Designed the workflow and built a Google Apps Script publisher that posts approved rows from a Sheet through LinkedIn's API, paired with a nightly AI agent that researches topics, writes drafts and creates images.",
+    highlights: [
+      "Nightly AI agent researches a topic on the web and approves the draft only if every fact holds, with sources saved in the Sheet",
+      "Topics rotate across 6 categories and 3 post styles: bold opinion, code before/after, and quiz",
+      "Branded images are generated in code, saved to Google Drive and uploaded with the post; if an image fails, the post goes out as text only",
+    ],
+    result: "",
+    stack: [
+      "Google Apps Script",
+      "Google Sheets",
+      "Google Drive",
+      "LinkedIn API",
+      "OAuth 2.0",
+      "Claude",
+      "Python",
+    ],
+  },
+  {
+    id: "hcp-crm",
+    group: "automation",
+    title: "HCP CRM",
+    subtitle: "AI-Assisted Interaction Logging for Field Reps",
+    category: "AI & CRM",
+    image: asset("/assets/project-hcp-crm.webp"),
+    imageWidth: 1440,
+    imageHeight: 810,
+    problem:
+      "Life-science field reps write up doctor meetings by hand, which is slow and leaves CRM records inconsistent.",
+    role: "Built the full stack: a React and Redux interface, a FastAPI backend, and a LangGraph agent that turns a chat message into a structured CRM record.",
+    highlights: [
+      "Chat assistant that fills in the interaction form from plain-language notes",
+      "LangGraph agent with tools to log, edit and summarize interactions, look up doctors and suggest follow-ups",
+      "Groq-hosted models with an automatic fallback, and records saved to PostgreSQL through async SQLAlchemy",
+    ],
+    result: "",
+    stack: ["Python", "FastAPI", "LangGraph", "Groq", "PostgreSQL", "SQLAlchemy", "React", "Redux Toolkit"],
+    repoUrl: "https://github.com/Sonkar8470/hcp-crm",
+  },
+];
+
+export interface PracticeProjectItem {
+  title: string;
+  description: string;
+  stack: string;
+  repoUrl: string;
+  liveUrl?: string;
+}
+
+/** Small learning builds, listed separately from the main project work. */
+export const practiceProjects: PracticeProjectItem[] = [
+  {
+    title: "Brainwave",
+    description: "Animated landing page for an AI product.",
+    stack: "React · Tailwind CSS",
+    repoUrl: "https://github.com/Sonkar8470/Brainwave",
+    liveUrl: "https://sonkar8470.github.io/Brainwave/",
+  },
+  {
+    title: "Node Farm",
+    description: "Product catalogue with HTML templates and a JSON API, on Node's built-in HTTP server.",
+    stack: "Node.js",
+    repoUrl: "https://github.com/Sonkar8470/NODE_FARM",
+  },
+  {
+    title: "Pig Game",
+    description: "Two-player dice game with turns and running scores.",
+    stack: "JavaScript",
+    repoUrl: "https://github.com/Sonkar8470/Roll-the-Dice",
+    liveUrl: "https://sonkar8470.github.io/Roll-the-Dice/",
+  },
+  {
+    title: "Guess My Number",
+    description: "Number guessing game in the browser.",
+    stack: "JavaScript",
+    repoUrl: "https://github.com/Sonkar8470/Guess-My-Number",
+    liveUrl: "https://sonkar8470.github.io/Guess-My-Number/",
+  },
+  {
+    title: "Modal Window",
+    description: "Modal dialog component built with plain DOM scripting.",
+    stack: "JavaScript",
+    repoUrl: "https://github.com/Sonkar8470/Show-Model",
+    liveUrl: "https://sonkar8470.github.io/Show-Model/",
   },
 ];
 
 export const experiences: ExperienceItem[] = [
   {
     role: "Junior Full Stack Developer",
-    company: "CTL Lab",
-    location: "Airoli, Navi Mumbai",
+    company: "Clinitech Laboratory Ltd.",
+    location: "Thane",
     duration: "Jun 2026 – Present",
     type: "Full-Time · Full-Stack & PWA",
-    impact: "[Placeholder: e.g., Launched Nurturist PWA/TWA & OPS portal serving X+ bookings with Y% uptime]",
+    impact: "",
     stack: [
       "Next.js",
       "TypeScript",
@@ -423,17 +522,18 @@ export const experiences: ExperienceItem[] = [
     ],
   },
   {
-    role: "Software Developer Intern (Full Stack)",
+    role: "Software Developer Intern",
     company: "Trishvi Fintech Solutions Pvt. Ltd.",
     location: "Thane",
     duration: "Jul 2025 – Apr 2026",
     type: "Full-Stack Engineering",
-    impact: "[Placeholder: e.g., Shipped 2 production platforms (HRMS & CCS Hub) reducing manual ops by X%]",
+    impact: "",
     stack: ["React", "TypeScript", "NestJS", "Neo4j", "RBAC", "WebSockets"],
     bullets: [
       "Architected and shipped production HRMS and cooperative fintech modules covering onboarding, attendance, payroll, and daily collection workflows.",
       "Implemented role-based access control (RBAC), JWT authentication, PAN/Aadhaar KYC verification flows, and scheduled background jobs.",
       "Built real-time notification pipelines and high-density operational dashboards with React, TypeScript, and NestJS.",
+      "Improved frontend stability with service-layer data normalization, keeping data consistent across components.",
     ],
   },
   {
@@ -442,7 +542,7 @@ export const experiences: ExperienceItem[] = [
     location: "Remote",
     duration: "Feb 2025 – Mar 2025",
     type: "Analytics & BI",
-    impact: "[Placeholder: e.g., Delivered X interactive KPI dashboards across 3 enterprise simulations]",
+    impact: "",
     stack: ["Python", "SQL", "Data Visualization", "Analytics"],
     bullets: [
       "Built Python data analytics and visualization dashboards to surface operational KPIs from structured datasets.",
@@ -453,16 +553,16 @@ export const experiences: ExperienceItem[] = [
 
 export const educationList: EducationItem[] = [
   {
-    degree: "Master of Computer Applications (Online MCA)",
+    degree: "MCA, Computer Applications",
     institution: "Kurukshetra University",
     location: "Online",
-    meta: "Starting Jan 2027",
+    meta: "2026 – 2028 · in progress",
   },
   {
-    degree: "B.Sc. in Information Technology",
-    institution: "Wilson College, Chowpatty, Mumbai",
+    degree: "B.Sc. Information Technology",
+    institution: "Wilson College",
     location: "Mumbai",
-    meta: "2025 · 9.58 CGPA",
+    meta: "2022 – 2025 · 9.58 CGPA",
   },
   {
     degree: "12th – Commerce",
@@ -474,16 +574,44 @@ export const educationList: EducationItem[] = [
 ];
 
 export const certifications: CertificationItem[] = [
+  { title: "Vibe Coding: AI-Assisted Application Development (Gold)", issuer: "Certification", year: "", credentialUrl: "" },
+  { title: "Responsive Web Design", issuer: "freeCodeCamp", year: "2025", credentialUrl: "" },
+  { title: "JavaScript Algorithms and Data Structures", issuer: "freeCodeCamp", year: "2025", credentialUrl: "" },
+  { title: "Data Visualisation: Empowering Business with Effective Insights", issuer: "Tata Group · Job simulation", year: "2025", credentialUrl: "" },
+  { title: "Data Analytics & Visualization", issuer: "Accenture · Job simulation", year: "2025", credentialUrl: "" },
+  { title: "Data Analytics", issuer: "Deloitte · Job simulation", year: "2025", credentialUrl: "" },
+];
+
+export interface ServiceItem {
+  title: string;
+  description: string;
+  points: string[];
+}
+
+export const services: ServiceItem[] = [
   {
-    title: "Legacy Responsive Web Design V8",
-    issuer: "freeCodeCamp",
-    year: "2025",
-    credentialUrl: "https://www.freecodecamp.org/certification/YOUR_USERNAME/responsive-web-design",
+    title: "Web apps & SaaS",
+    description: "Customer-facing products with auth, payments and bookings, plus an installable PWA or Android app from the same codebase.",
+    points: ["Next.js / React", "NestJS APIs", "PWA & TWA"],
   },
   {
-    title: "Legacy JavaScript Algorithms and Data Structures V8",
-    issuer: "freeCodeCamp",
-    year: "2025",
-    credentialUrl: "https://www.freecodecamp.org/certification/YOUR_USERNAME/javascript-algorithms-and-data-structures-v8",
+    title: "Internal tools",
+    description: "Admin panels, ops consoles, POS and HR systems with role-based access, so your team stops running on spreadsheets.",
+    points: ["Dashboards", "RBAC", "Approval flows"],
   },
+  {
+    title: "Automations",
+    description: "Scheduled jobs, Google Apps Script, OAuth integrations and AI-assisted workflows that take repetitive work off your plate.",
+    points: ["Cron jobs", "Apps Script", "Integrations"],
+  },
+  {
+    title: "Data & reporting",
+    description: "Cleaning, validating and reporting on your data with SQL, Python, Excel (pivots, VBA) and Power BI dashboards.",
+    points: ["SQL & pandas", "Excel / VBA", "Power BI"],
+  },
+];
+
+export const marqueeStack = [
+  "TypeScript", "React", "Next.js", "NestJS", "Node.js", "PostgreSQL", "Prisma",
+  "Redis", "MongoDB", "Neo4j", "Docker", "Cloudflare", "Power BI", "Apps Script",
 ];
